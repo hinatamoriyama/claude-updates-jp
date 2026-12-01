@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-11-30T09:04:11+09:00",
+  "last_checked": "2026-12-01T09:03:37+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,62 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-11-30-claude-code-v2-1-333",
+      "date": "2026-11-30",
+      "source": "claude-code",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "title_ja": "Claude Code 2.1.333:`/code-review`がREVIEW.mdに対応",
+      "summary_ja": "`/code-review`のローカルレビューが、既定ブランチのリポジトリ直下にあるREVIEW.mdに従うようになりました。ワークフロー実行中に一部のエージェントだけを止められるようになり、mod(プラグイン)向けAPIも`$.model.stream`や`$.session.load`など多数追加されています。変更点として、`--allowedTools`/`--tools`は複数値で渡すと起動が止まる場合があるため`\"Read,Edit,Write\"`のように1つの値で渡す必要があり、コンパクション後はアップロードファイル等が自動で再添付されなくなりました。",
+      "usage_example_ja": "リポジトリにREVIEW.mdを置いて「データファイルは出典URL必須」「推測を事実として書かない」などのレビュー観点を書いておけば、`/code-review`が毎回その基準でチェックしてくれます。スクリプトで`--allowedTools`を複数引数で渡している場合は、カンマ区切りの1値に直しておくと安全です。",
+      "tags": [
+        "Claude Code",
+        "コードレビュー",
+        "mod"
+      ]
+    },
+    {
+      "id": "2026-11-30-platform-sonnet-4-5-retired",
+      "date": "2026-11-30",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "Claude Sonnet 4.5がClaude APIで提供終了",
+      "summary_ja": "Claude Sonnet 4.5(`claude-sonnet-4-5-20250929`および`claude-sonnet-4-5`)がClaude APIで退役し、このモデルへのリクエストはすべてエラーを返すようになりました。AnthropicはClaude Sonnet 5.5への移行を推奨しています。他プラットフォームでの日程はModel deprecationsページで確認できます。",
+      "usage_example_ja": "スクリプトや設定ファイルに`claude-sonnet-4-5`がハードコードされていないか検索し、`claude-sonnet-5-5`へ置き換えましょう。定期実行のジョブが止まっていないか、直近のログでエラーを確認しておくと安心です。",
+      "tags": [
+        "Claude API",
+        "モデル退役",
+        "Sonnet"
+      ]
+    },
+    {
+      "id": "2026-11-30-platform-opus-4-8-fast-mode-removed",
+      "date": "2026-11-30",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "Claude Opus 4.8のfast modeを廃止",
+      "summary_ja": "Claude Opus 4.8でのfast modeが廃止され、`claude-opus-4-8`に`speed: \"fast\"`を付けたリクエストはエラーを返すようになりました。Opus 4.8自体は引き続き利用可能で、使い続けるには`speed`を外す必要があります。fast modeを使い続けたい場合はClaude Opus 5.5へ移行します。Claude Managed Agentsでは該当するエージェントを更新(新バージョン作成)する必要があります。",
+      "usage_example_ja": "Opus 4.8で`speed: \"fast\"`を指定しているコードやManaged Agentsの設定があれば、`speed`を削除するか、モデルを`claude-opus-5-5`に切り替えてください。フォールバック先にOpus 4.8を指定している場合も設定の見直しが必要です。",
+      "tags": [
+        "Claude API",
+        "fast mode",
+        "Opus"
+      ]
+    },
+    {
+      "id": "2026-11-30-claude-apps-projects-beta-team-enterprise",
+      "date": "2026-11-30",
+      "source": "claude-apps",
+      "source_url": "https://support.claude.com/en/articles/12138966-release-notes",
+      "title_ja": "Team/Enterprise向けに新しいプロジェクト機能(ベータ)",
+      "summary_ja": "Team・Enterpriseプラン向けに、新しいバージョンのプロジェクト機能がベータで提供されました。オーナーが組織設定で有効化でき、対象のTeam組織では、オーナーが無効のままにしない限り12月9日に既定で有効になります。あわせてClaude Enterprise Analytics APIとCompliance APIも新しいプロジェクトに対応しました。",
+      "usage_example_ja": "Teamプランで運用している場合は、12月9日に自動で有効になる前に組織設定で挙動を確認し、既存プロジェクトの運用に影響がないかを見ておくとよいでしょう。個人プランの場合は今回の対象外です。",
+      "tags": [
+        "Claude apps",
+        "プロジェクト",
+        "Team/Enterprise"
+      ]
+    },
     {
       "id": "2026-11-25-claude-code-v2-1-332",
       "date": "2026-11-25",
