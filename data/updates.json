@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-01T09:03:37+09:00",
+  "last_checked": "2026-12-02T09:03:48+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,48 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-01-claude-code-v2-1-334",
+      "date": "2026-12-01",
+      "source": "claude-code",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "title_ja": "Claude Code 2.1.334:クラウドの予約タスクが単発・cron指定に対応",
+      "summary_ja": "Claude Code on the webで、新規予約タスクの頻度に「One-time」と「Custom」が加わり、クラウドタスクを1回だけ、またはcronスケジュールで実行できるようになりました。`/code-review`は変更ファイルより上位のフォルダにあるREVIEW.mdにも従うようになり、`/config`に自動コンパクションのウィンドウサイズを確認・変更する行が追加されています。変更点として、1Mコンテキストの主なモデルで自動コンパクションの既定値が約400Kに変わりつつあり(段階的展開)、VS Code拡張の新UIにはMermaid図の表示やセッション変更をまとめて開く「Review Session Changes」などが追加されました。",
+      "usage_example_ja": "「毎週月曜9時だけ」「月末だけ」といった日次以外の運用タスクを、cron式で1つのクラウド予約タスクにまとめられます。また、データ用フォルダにだけREVIEW.mdを置いて「出典URL必須」などのルールを書けば、そのフォルダ以下の変更にだけ専用のレビュー基準を適用できます。",
+      "tags": [
+        "Claude Code",
+        "予約タスク",
+        "コードレビュー"
+      ]
+    },
+    {
+      "id": "2026-12-01-platform-managed-agents-bedrock",
+      "date": "2026-12-01",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "Claude Managed AgentsがAmazon Bedrockでベータ提供",
+      "summary_ja": "Claude Managed AgentsがAmazon Bedrockでベータ提供されました。AWSが運用と課金を行い、アクセス制御にはAWS IAMを使います。詳細は「Claude in Amazon Bedrock」のドキュメントに記載されています。",
+      "usage_example_ja": "すでにAWSアカウントで請求や権限をまとめている場合、Anthropicと別契約を結ばずに、サーバー側で動くエージェントをIAMの権限管理のもとで試せます。個人開発でも、AWSの予算アラートの範囲内でエージェント実行を検証する、といった使い方ができます。",
+      "tags": [
+        "API",
+        "Managed Agents",
+        "Amazon Bedrock"
+      ]
+    },
+    {
+      "id": "2026-12-01-claude-apps-apple-watch",
+      "date": "2026-12-01",
+      "source": "claude-apps",
+      "source_url": "https://support.claude.com/en/articles/12138966-release-notes",
+      "title_ja": "Claude for Apple Watchで音声会話が可能に",
+      "summary_ja": "Apple WatchからClaudeと音声で会話できるようになりました。全プランで利用できますが、Enterpriseプランでは既定でオフです。同日、Settings内のReflectページにある月次レポート(monthly recap)が、2026年11月22日以降の日についてClaudeとの利用時間の推定値を表示するようになりました。",
+      "usage_example_ja": "移動中や手がふさがっているときに、思いついたアイデアや翌日のタスクを手首から話しかけて整理できます。月次レポートの利用時間と合わせて、週5〜10時間の運用枠のうちClaudeとのやりとりにどれだけ使ったかを振り返る材料にもなります。",
+      "tags": [
+        "Claudeアプリ",
+        "Apple Watch",
+        "音声"
+      ]
+    },
     {
       "id": "2026-11-30-claude-code-v2-1-333",
       "date": "2026-11-30",
