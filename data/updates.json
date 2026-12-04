@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-03T09:03:21+09:00",
+  "last_checked": "2026-12-04T09:03:51+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,117 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-03-platform-terraform-provider",
+      "date": "2026-12-03",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "Claude Platform用Terraformプロバイダー(ベータ)",
+      "summary_ja": "Claude Platformのリソースをコードで管理できるTerraformプロバイダーがベータ公開されました。組織リソース(ワークスペース、サービスアカウント、Workload Identity Federationの発行者・フェデレーションルール)と、Claude Managed Agentsのリソース(エージェント、環境、ボールト、スキル)を扱えます。Claude Managed Agents on Amazon Bedrockではエージェント・メモリストア・メモリを管理できます。Terraform Registryからソースアドレス`anthropics/anthropic`でインストールします。",
+      "usage_example_ja": "Managed Agentsで動かしているエージェントの設定やスキルをTerraformファイルとしてリポジトリに置けば、変更履歴がgitに残り、設定を誤って変えても前のバージョンへ戻しやすくなります。少人数の運用でも「どのエージェントがどの設定か」をコードで一覧できるのが利点です。",
+      "tags": [
+        "API",
+        "Terraform",
+        "Managed Agents"
+      ]
+    },
+    {
+      "id": "2026-12-03-claude-code-v2-1-336",
+      "date": "2026-12-03",
+      "source": "claude-code",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "title_ja": "Claude Code 2.1.336:管理コンソール連携の強化と/help検索",
+      "summary_ja": "AnthropicのEnterprise Admin Consoleで管理される組織向けに、コンソールで設定したフックやステータスラインの適用、Bedrock等の接続でのベースURL指定、`/status`での接続情報表示などが追加されました。`/help`のコマンド一覧に検索が付き、バックグラウンドのシェルコマンドの既定タイムアウトを延ばす`BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`も追加されています。変更点として、`/model`から退役済みモデルが表示されなくなり、auto modeがより多くのBash/PowerShellコマンドをレビューするようになりました。",
+      "usage_example_ja": "クラウドの予約タスクで時間のかかるビルドやデータ取得をバックグラウンド実行している場合、`BASH_DEFAULT_BACKGROUND_TIMEOUT_MS`を設定すれば途中で打ち切られにくくなります。コマンド名を思い出せないときは`/help`の検索で探せます。",
+      "tags": [
+        "Claude Code",
+        "管理者設定",
+        "CLI"
+      ]
+    },
+    {
+      "id": "2026-12-03-claude-code-v2-1-335",
+      "date": "2026-12-03",
+      "source": "claude-code",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "title_ja": "Claude Code 2.1.335:MCPをclaude.aiコネクタとして追加",
+      "summary_ja": "`claude mcp add --web`で、リモートMCPサーバーをターミナルからclaude.aiのコネクタとして追加できるようになりました(有料プラン)。`/model`や`/effort`などの引数のTab補完、フルスクリーン表示でファイルパスをクリックして横に表示する機能、ターンが中断されたときに発火する`Interrupt`フックが追加されています。古いモデル向けに書かれたエージェントハーネスのコードを検出して修正案を出す`/claude-api harness-audit`も追加されました。macOSのコンピュータ操作は安全ルールが更新され、承認の有効期限が設けられています。",
+      "usage_example_ja": "自作のリモートMCPサーバーを`claude mcp add --web`で一度登録すれば、ターミナルだけでなくclaude.aiやスマホアプリからも同じツールを使えます。以前のモデル向けに作ったエージェントのコードがある場合は`/claude-api harness-audit`で不要になった回避策を洗い出せます。",
+      "tags": [
+        "Claude Code",
+        "MCP",
+        "フック"
+      ]
+    },
+    {
+      "id": "2026-12-02-anthropic-news-post-quantum-cryptography",
+      "date": "2026-12-02",
+      "source": "anthropic-news",
+      "source_url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "title_ja": "耐量子暗号への移行に関する共同声明",
+      "summary_ja": "Amazon、Anthropic、Apple、Cloudflare、Google、Meta、Microsoft、OpenAI、Oracleが、耐量子暗号(PQC)への移行に関する共同声明を発表しました。NISTのPQC標準アルゴリズムの採用を促す米国政府のガイダンスを強く支持し、移行を「できるだけ早く」進めるべきだとしています。各社は組織や政府がインターネット全体でこの移行を実施できるよう支援に取り組むとしています。具体的な期限は示されていません。",
+      "usage_example_ja": "自社サービスで使っているTLSライブラリやホスティング・CDNがPQC(ハイブリッド鍵交換など)に対応しているかを確認するきっかけになります。個人開発ではまず、利用中のプラットフォームの対応状況を把握しておく程度で十分です。",
+      "tags": [
+        "Anthropic",
+        "セキュリティ",
+        "暗号"
+      ]
+    },
+    {
+      "id": "2026-12-02-claude-apps-admin-mobile-purview",
+      "date": "2026-12-02",
+      "source": "claude-apps",
+      "source_url": "https://support.claude.com/en/articles/12138966-release-notes",
+      "title_ja": "管理者向け:モバイル制御と秘密度ラベルによるブロック",
+      "summary_ja": "TeamおよびEnterpriseのオーナーが、組織のClaudeモバイルアプリへのアクセスを制限またはブロックできるようになりました。また、Microsoft Purviewの秘密度ラベルによるファイル・メールのブロックが一般提供になり、Microsoft 365コネクタとClaude for Word/Excel/PowerPoint/Outlookで、組織がブロックしたラベル付きのコンテンツをClaudeがスキップします(ベストエフォート)。",
+      "usage_example_ja": "チームでClaudeを使う場合、機密情報を扱うメンバーにはモバイルからのアクセスを止める、社外秘ラベル付きの文書をClaudeに読ませない、といった運用ルールを管理画面で設定できます。",
+      "tags": [
+        "Claude Apps",
+        "管理者機能",
+        "セキュリティ"
+      ]
+    },
+    {
+      "id": "2026-12-02-claude-apps-claude-science-in-claude",
+      "date": "2026-12-02",
+      "source": "claude-apps",
+      "source_url": "https://support.claude.com/en/articles/12138966-release-notes",
+      "title_ja": "Claude ScienceがClaude本体へ統合",
+      "summary_ja": "Claude ScienceのベータがWeb版とデスクトップアプリのClaude内で順次提供されています。これに伴い、単独のClaude Scienceアプリは終了します。",
+      "usage_example_ja": "これまで別アプリで使っていた研究向けの機能を、普段のClaudeの画面からそのまま使えるようになります。単独アプリを使っていた場合は、終了前に必要なデータを確認しておくとよいでしょう。",
+      "tags": [
+        "Claude Apps",
+        "Claude Science"
+      ]
+    },
+    {
+      "id": "2026-12-01-claude-apps-claude-design-moved",
+      "date": "2026-12-01",
+      "source": "claude-apps",
+      "source_url": "https://support.claude.com/en/articles/12138966-release-notes",
+      "title_ja": "Claude DesignがClaude内へ移行、旧サイトは12月14日終了",
+      "summary_ja": "Claude DesignがClaude本体の中で使えるようになりました。単独のサイトは2026年12月14日に終了するため、それまでにプロジェクトを移行またはダウンロードする必要があります。",
+      "usage_example_ja": "旧サイトでLPやアプリ画面のデザインを作っていた場合は、12月14日より前にプロジェクトを移すかダウンロードしておきましょう。移行後はチャットやほかの作業と同じ画面でデザインを続けられます。",
+      "tags": [
+        "Claude Apps",
+        "Claude Design",
+        "期限あり"
+      ]
+    },
+    {
+      "id": "2026-12-01-claude-apps-auto-connect-ga",
+      "date": "2026-12-01",
+      "source": "claude-apps",
+      "source_url": "https://support.claude.com/en/articles/12138966-release-notes",
+      "title_ja": "Claudeの自動接続(auto-connect)が一般提供",
+      "summary_ja": "管理者が自動接続を有効にすると、対応アカウントを持つメンバーは対応アプリを初めて使う際に、サインイン画面を経ずに接続されるようになりました。この機能が一般提供になりました。",
+      "usage_example_ja": "チームにメンバーを追加したとき、各自がコネクタごとにサインインする手間が省け、すぐに社内ツールと連携した状態でClaudeを使い始められます。",
+      "tags": [
+        "Claude Apps",
+        "コネクタ",
+        "管理者機能"
+      ]
+    },
     {
       "id": "2026-12-01-claude-code-v2-1-334",
       "date": "2026-12-01",
