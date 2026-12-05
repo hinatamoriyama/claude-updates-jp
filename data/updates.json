@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-04T09:03:51+09:00",
+  "last_checked": "2026-12-05T09:00:00+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,34 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-04-claude-code-v2-1-337",
+      "date": "2026-12-04",
+      "source": "claude-code",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "title_ja": "Claude Code 2.1.337:gitアドレスからのプラグイン導入",
+      "summary_ja": "ターミナルの`/plugin install`に`git@`・`https://`・`owner/repo`形式のアドレスを渡して、プラグインをインストールしてすぐ使えるようになりました。Desktop・クラウド・Remote Controlのセッションでは、実行中のスキルを「Run in background」でバックグラウンドに回せます(フロントマターの`background: false`で会話内に留める指定も可能)。変更点として、`claude -p`やSDK実行でauto modeが操作をチェックできなかった場合に`is_error: true`・終了コード1で終わるようになりました(`CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1`で無効化可能)。",
+      "usage_example_ja": "自作プラグインをGitHubリポジトリで管理していれば、`/plugin install owner/repo`だけで別の環境にも同じ道具を入れられます。`claude -p`で自動化スクリプトを回している場合は、終了コード1の扱いが変わる点を確認しておくと、予期せぬ失敗扱いに気づきやすくなります。",
+      "tags": [
+        "Claude Code",
+        "プラグイン",
+        "CLI"
+      ]
+    },
+    {
+      "id": "2026-12-04-platform-inference-hooks-file-checks",
+      "date": "2026-12-04",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "Inference hooksのファイルチェック(ベータ)",
+      "summary_ja": "Claude Enterprise組織向けに、Inference hooksのファイルチェック機能がベータ提供されました。組織のAIセキュリティサーバーが、メンバーがclaude.aiにアップロードする一部のファイルについて、保存される前に許可・拒否を判断できます。",
+      "usage_example_ja": "Enterprise組織で機密ファイルの持ち込みを制限したい場合に、既存のセキュリティサーバーでアップロード前に判定できます。個人や小規模運用では直接使う機会は少ない機能です。",
+      "tags": [
+        "Enterprise",
+        "セキュリティ",
+        "claude.ai"
+      ]
+    },
     {
       "id": "2026-12-03-platform-terraform-provider",
       "date": "2026-12-03",
