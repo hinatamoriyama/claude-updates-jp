@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-06T09:00:00+09:00",
+  "last_checked": "2026-12-07T09:00:00+09:00",
   "sources": [
     {
       "key": "platform",
@@ -39,6 +39,20 @@
         "セキュリティ",
         "暗号",
         "ポスト量子暗号"
+      ]
+    },
+    {
+      "id": "2026-12-04-anthropic-news-measuring-capabilities-pacing-frontier",
+      "date": "2026-12-04",
+      "source": "anthropic-news",
+      "source_url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "title_ja": "フロンティアAI開発の「ペース配分」指標に関する提言",
+      "summary_ja": "Anthropic共同創業者・CSOのJared Kaplan氏が、OpenAIが公開した事前学習lossの推移に応じる形で、Anthropic自身の事前学習lossカーブを公開しました。同氏は、lossだけではRL(強化学習)による能力向上を捉えられず操作もされ得ること、学習計算量も2026年のClaudeモデルの多くが1e26 FLOPs未満で学習されているなどアルゴリズム進歩が速いため代理指標として弱いことを指摘しています。代わりに、総合的な能力(Epoch Capabilities Indexなど)、モデルが監視を回避する能力、AIがAI研究をどれだけ加速するかといった複数の指標を併せて追跡することを提案しています。",
+      "usage_example_ja": "モデル選定や今後の能力向上を見通す際に、単一のベンチマークや計算量ではなく複数の観点で評価するという考え方の参考になります。一人AI会社のような小規模運用でも、新モデル導入時に『自社タスクでの成果・コスト・安全面』など複数の評価軸を持っておくと判断がぶれにくくなります。",
+      "tags": [
+        "研究",
+        "AI安全性",
+        "評価指標"
       ]
     },
     {
