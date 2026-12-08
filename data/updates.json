@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-07T09:00:00+09:00",
+  "last_checked": "2026-12-08T09:00:00+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,20 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-07-claude-code-v2-1-339",
+      "date": "2026-12-07",
+      "source": "claude-code",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "title_ja": "Claude Code 2.1.339:Haiku 5.5対応とRemote Control既定の変更",
+      "summary_ja": "Bedrock・Vertex・Foundryの`/model`でHaiku 5.5を選べるようになり、会話が開始時と別のアカウント/組織で続行される前に確認するプロンプトが追加されました。Remote Controlは既定で有効になる前にターミナルで確認するよう変更され、`disableRemoteControl`の読み方も変わりました。auto modeの組み込み安全チェックが終了予定である旨の警告が追加され、チェックが実行できない場合は拒否ではなく確認を求めるケースが増えています。全プラットフォームのバイナリがAOTコンパイルに変わり、Linuxでは`vm.overcommit_memory=2`環境などで起動に失敗する可能性がある点も明記されています。",
+      "usage_example_ja": "Bedrock等経由で使っている場合は、軽い定型作業をHaiku 5.5に切り替えてコストを抑えられます。日次Routineのようにauto modeや入力を書き換えるフックに頼った自動化を回しているなら、安全チェック終了の警告内容を確認し、必要に応じて許可ルールやフックを見直しておくと安心です。",
+      "tags": [
+        "Claude Code",
+        "Remote Control",
+        "auto mode"
+      ]
+    },
     {
       "id": "2026-12-05-anthropic-news-joint-statement-cryptography",
       "date": "2026-12-05",
