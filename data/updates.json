@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-08T09:00:00+09:00",
+  "last_checked": "2026-12-09T09:00:00+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,104 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-08-claude-code-v2-1-340",
+      "date": "2026-12-08",
+      "source": "claude-code",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "title_ja": "Claude Code 2.1.340:effortロックとaccept edits時のmv確認",
+      "summary_ja": "管理者向けにmanaged settingsの`lockedEffortLevel`が追加され、組織のeffortレベルを固定できるようになりました。accept editsモードでは`mv`のたびに確認が入るようになり、ヘッドレス・バックグラウンド・スケジュール実行では`Bash(mv *)`などの許可ルールが必要です。macOS 15以降のcomputer useはバックグラウンドで動作するようになり、ほかにもクラウドスケジュールタスクの改善や44件のバグ修正が含まれます。",
+      "usage_example_ja": "スケジュール実行でaccept editsモードを使いファイル移動をしているRoutineは、そのままだと`mv`で止まる可能性があります。一人AI会社の定期タスクでも、設定に`Bash(mv *)`の許可ルールがあるか一度確認しておくと安心です。",
+      "tags": [
+        "Claude Code",
+        "権限",
+        "スケジュール実行"
+      ]
+    },
+    {
+      "id": "2026-12-08-platform-centralized-management-ga",
+      "date": "2026-12-08",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "Centralized Managementの正式提供とAdmin APIキーの組織横断化",
+      "summary_ja": "Centralized Managementがベータを終了しました。親組織が登録済みでClaude Enterprise組織を含む場合、admin.claude.comで傘下の全組織に効くAdmin APIキーを作成できます。claude.aiやClaude Consoleで新規作成するAdmin APIキーは1組織のみが対象で、既存キーのアクセス範囲は変わりません。あわせて、1組織に限定したCompliance APIキーでもActivity Feedのサインイン・サインアウトや親組織のセキュリティ設定変更を取得できるようになりました。",
+      "usage_example_ja": "複数の組織を持つ企業向けの変更で、個人開発ではほぼ影響はありません。将来、事業ごとに組織を分ける場合は、管理用キーをどこで発行するかの判断材料になります。",
+      "tags": [
+        "Admin API",
+        "Enterprise",
+        "管理"
+      ]
+    },
+    {
+      "id": "2026-12-08-platform-workload-authorization-grants",
+      "date": "2026-12-08",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants",
+      "title_ja": "Managed Agentsにworkload authorization grants(ベータ)",
+      "summary_ja": "Claude Managed Agents向けに、エージェントIDの一部としてworkload authorization grantsがベータ提供されました。エージェントが自分自身としてOAuthで保護されたMCPサーバーを呼び出せるようになり、利用者がシークレットを保管する必要がありません。利用には申請が必要です。",
+      "usage_example_ja": "Managed AgentsからOAuth保護されたMCPサーバーを使う場合に、トークンの保管・更新の手間を減らせる可能性があります。一人で運用するエージェントでもシークレット管理の負担軽減につながるため、ベータの申請状況を見ながら検討できます。",
+      "tags": [
+        "Managed Agents",
+        "MCP",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-08-claude-apps-claude-tag-ga",
+      "date": "2026-12-08",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available",
+      "title_ja": "SlackのClaude Tagが一般提供に",
+      "summary_ja": "Claude Tag in Slackが一般提供(GA)になりました。TeamおよびEnterpriseプランのメンバーは、Claudeが追加されたチャンネルでClaudeをタグ付けして作業を依頼できます。",
+      "usage_example_ja": "Team/Enterpriseプランが前提のため個人プランでは使えませんが、Slackで依頼→Claudeが作業という流れは小規模チームの運用にも向いています。チーム化する際の候補として把握しておくとよいでしょう。",
+      "tags": [
+        "Claude Tag",
+        "Slack",
+        "GA"
+      ]
+    },
+    {
+      "id": "2026-12-08-claude-apps-quickbooks-plugin",
+      "date": "2026-12-08",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/intuit-quickbooks-in-claude",
+      "title_ja": "Intuit QuickBooksプラグインが提供開始",
+      "summary_ja": "Claude向けにIntuit QuickBooksのプラグインが提供開始されました。Claudeから取引の分類、勘定の照合、請求書の管理といったQuickBooksの操作ができます。",
+      "usage_example_ja": "QuickBooksで経理をしている場合、取引の分類や照合をClaudeに任せて月次作業の時間を減らせます。日本の会計ソフトを使っている場合は直接は使えませんが、会計系プラグインの動向として参考になります。",
+      "tags": [
+        "プラグイン",
+        "会計",
+        "連携"
+      ]
+    },
+    {
+      "id": "2026-12-08-claude-apps-usage-policy-cryptanalysis",
+      "date": "2026-12-08",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+      "title_ja": "暗号解読に関する利用ポリシーとサイバー対策を更新",
+      "summary_ja": "Anthropicはサイバーセキュリティ上の安全策を拡大し、広く使われている暗号を破る新しい手法や改良された手法に対応するため利用ポリシー(Usage Policy)を更新しました。12月の暗号に関する共同声明に続く動きです。",
+      "usage_example_ja": "通常の開発用途への影響は限定的と考えられますが、セキュリティ関連のツールや記事を扱う場合は、最新の利用ポリシー(https://www.anthropic.com/legal/aup)を一度確認しておくと安心です。",
+      "tags": [
+        "利用ポリシー",
+        "セキュリティ",
+        "暗号"
+      ]
+    },
+    {
+      "id": "2026-12-07-claude-apps-plugins-page-tag-github-readonly",
+      "date": "2026-12-07",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog",
+      "title_ja": "Enterprise向けPluginsページとClaude TagのGitHub読み取り専用",
+      "summary_ja": "Enterpriseプランで、Claudeに追加したものをまとめて扱える1つのPluginsページが使えるようになり、組織独自のプラグインが先頭に表示されます。また、TeamおよびEnterpriseの管理者は、Claude TagでSlackのユーザーがGitHubリポジトリについて質問できる一方、Claudeによる変更はできない読み取り専用アクセスを設定できるようになりました。",
+      "usage_example_ja": "読み取り専用のGitHubアクセスは、コードの質問には答えさせたいが変更はさせたくない場面に向いています。小規模チームでもメンバーにリポジトリの調査だけを任せたいときに役立つ設定です。",
+      "tags": [
+        "プラグイン",
+        "Claude Tag",
+        "GitHub"
+      ]
+    },
     {
       "id": "2026-12-07-claude-code-v2-1-339",
       "date": "2026-12-07",
