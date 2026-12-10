@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-09T09:00:00+09:00",
+  "last_checked": "2026-12-10T09:00:00+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,90 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-09-platform-async-tools",
+      "date": "2026-12-09",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "Messages APIとManaged Agentsで非同期ツールに対応",
+      "summary_ja": "Messages APIで、時間のかかるツール呼び出しに対し`status`が`\"running\"`の`tool_result`ブロックを即座に返せるようになりました。Claudeは作業を続け、結果は準備ができた時点で送ります。利用には新しいwaitツールを`tools`に宣言し、対応可否はModels APIの`capabilities.async_tools.supported`で確認できます。Claude Managed Agentsでもセッション作成時に`async_tools`を`{\"type\": \"enabled\"}`にすると、ツール実行中もエージェントが作業やメッセージへの応答を続けられます(ベータ、クライアント側のツール処理が変わる点に注意)。",
+      "usage_example_ja": "ビルドやデプロイ、外部APIの長時間処理などをツールにしている場合、完了待ちでエージェントが止まらず、並行して別の調査や下書きを進めさせられます。一人AI会社のように限られた時間で回す運用では、待ち時間の削減に直結しそうです。",
+      "tags": [
+        "API",
+        "ツール利用",
+        "Managed Agents"
+      ]
+    },
+    {
+      "id": "2026-12-09-platform-custom-tool-permission-policies",
+      "date": "2026-12-09",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "Managed Agentsのカスタムツールに権限ポリシー",
+      "summary_ja": "Claude Managed Agentsのカスタムツールに権限ポリシーを設定できるようになりました。`auto`ではサーバーが各呼び出しをチェックし、`always_ask`では呼び出しごとに自分で承認します。アプリケーション側は許可された呼び出しのみを実行する必要があります。ポリシー未設定のカスタムツールはAPIレスポンスで`always_allow`と表示されるようになったため、次回`ant apply`の前に`ant`の更新が求められています。",
+      "usage_example_ja": "メール送信や本番データ更新など影響の大きいカスタムツールだけ`always_ask`にし、読み取り系は`auto`にする、といった使い分けで、無人運用の安全性を高められます。",
+      "tags": [
+        "Managed Agents",
+        "権限",
+        "ツール利用"
+      ]
+    },
+    {
+      "id": "2026-12-09-platform-ip-allowlist-admin-api",
+      "date": "2026-12-09",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "Admin APIでIP許可リストを管理可能に(ベータ)",
+      "summary_ja": "Claude ConsoleまたはClaude Enterprise(claude.ai)組織のIP許可リストを、Admin APIで読み取り・置き換えできるようになりました(ベータ)。同日には、Console APIキー(Admin APIキーを含む)ではテレメトリ送信先が閲覧専用になり、追加・変更・削除はConsole、管理者としてサインインした`ant` CLI、またはサービスアカウントの`org:admin`トークンで行う形に変わっています。",
+      "usage_example_ja": "個人開発ではIP許可リストを使う場面は少ないですが、固定IPのサーバーからのみAPIを使う構成にする場合、設定をコードで管理できるようになります。",
+      "tags": [
+        "Admin API",
+        "セキュリティ",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-09-platform-self-hosted-pause-agent",
+      "date": "2026-12-09",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "セルフホスト版Managed Agentsでエージェントの一時停止",
+      "summary_ja": "セルフホスト版のManaged Agentsで、1回のリクエストによりエージェントの実行中セッションを中断し、再開(unpause)するまで新しい作業を拒否させられるようになりました。一時停止中も一部の作業は継続し得ます。あわせて、セルフホスト版でもエージェントIDの一部としてWorkload authorization grants(ベータ)が使えるようになり、サーバーがエージェントごとにOAuthアクセストークンを取得してMCPサーバーを呼び出せます。",
+      "usage_example_ja": "エージェントが想定外の動きをしたときの「緊急停止ボタン」として、監視スクリプトや管理画面から呼べるようにしておくと安心です。",
+      "tags": [
+        "Managed Agents",
+        "セルフホスト",
+        "運用"
+      ]
+    },
+    {
+      "id": "2026-12-09-claude-apps-explore-beta",
+      "date": "2026-12-09",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog",
+      "title_ja": "同僚の共有アーティファクトを探せるExploreページ(ベータ)",
+      "summary_ja": "Webとデスクトップに新しいExploreページが追加され(ベータ)、同僚が共有したアーティファクトを見つけて、それを基に作業できるようになりました。",
+      "usage_example_ja": "チームで使う場合、誰かが作ったダッシュボードや計算ツールを再利用しやすくなります。一人運用でも、将来協力者が増えたときの共有先として意識しておけます。",
+      "tags": [
+        "アーティファクト",
+        "ベータ",
+        "claude.ai"
+      ]
+    },
+    {
+      "id": "2026-12-09-claude-apps-enterprise-security-updates",
+      "date": "2026-12-09",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog",
+      "title_ja": "Security Center正式提供・Unified ClaudeのCMEK対応など",
+      "summary_ja": "Claude EnterpriseのOwnerと指名されたメンバーが、チャット・Cowork・Claude Codeのセキュリティ設定を確認できるSecurity Centerが一般提供になりました(Compliance APIのSecurity postureもベータ終了)。Unified Claudeが顧客管理の暗号鍵(CMEK)に対応しました。また、既定でオフだったMicrosoft 365コネクタの書き込みツールが12月9日から順次オンになり、11月9日より前に追加したコネクタは「Always ask」に設定されます。",
+      "usage_example_ja": "Microsoft 365コネクタを使っている場合は、書き込みツールが有効になる点を確認し、必要に応じて権限設定を見直しておくとよいでしょう。Enterprise向けの項目は個人開発への直接の影響は小さめです。",
+      "tags": [
+        "Enterprise",
+        "セキュリティ",
+        "コネクタ"
+      ]
+    },
     {
       "id": "2026-12-08-claude-code-v2-1-340",
       "date": "2026-12-08",
