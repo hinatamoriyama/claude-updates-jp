@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-10T09:00:00+09:00",
+  "last_checked": "2026-12-11T09:00:00+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,76 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-10-claude-apps-claude-duet-ga",
+      "date": "2026-12-10",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+      "title_ja": "Claude Duetがリサーチプレビューを終了",
+      "summary_ja": "メールやカレンダーなど接続済みのツールを確認し、頼まれる前にタスクに取りかかるプロアクティブなエージェント「Claude Duet」が、リサーチプレビューを終了しました。Pro・Max・Ultra・Teamプランで利用できます。",
+      "usage_example_ja": "週5〜10時間しか作業時間が取れない個人運営では、メールやカレンダーから次にやることを拾い上げてもらう用途が考えられます。どのツールを接続するか・どこまで任せるかは、最初は小さく絞って試すのが無難です。",
+      "tags": [
+        "Claude Duet",
+        "エージェント",
+        "claude.ai"
+      ]
+    },
+    {
+      "id": "2026-12-10-platform-project-tags-admin-api",
+      "date": "2026-12-10",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "プロジェクトタグをAdmin APIで管理可能に(ベータ)",
+      "summary_ja": "Claude Enterprise組織の利用量とコストを分類するプロジェクトタグを、Admin APIで管理できるようになりました。タグキーの一覧取得、タグキーへの値の追加、claude.aiプロジェクトへのタグ設定を自社のシステムから行えます。この機能はベータです。",
+      "usage_example_ja": "Enterprise向けの機能のため個人開発への直接の影響は小さめです。組織で使う場合は、部署や案件ごとのタグ付けを社内システムから自動化してコスト配分に使えます。",
+      "tags": [
+        "Admin API",
+        "Enterprise",
+        "コスト管理"
+      ]
+    },
+    {
+      "id": "2026-12-10-platform-batch-otel-spans",
+      "date": "2026-12-10",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "Message Batchのリクエストでもspanを出力",
+      "summary_ja": "Message Batchの各リクエストを処理する際に、APIが`anthropic.messages.create`のOpenTelemetry spanを出力するようになりました。大きなバッチでは多数のspanが送られ、Full contentの設定ではプロンプトと応答も含まれます。バッチ単位で無効にするには、作成リクエストにsampledフラグをオフにした`traceparent`ヘッダーを付けます。",
+      "usage_example_ja": "テレメトリ送信先を設定した状態でバッチ処理を使っている場合、span量やプロンプト内容の送信が増える点に注意が必要です。不要なバッチは`traceparent`ヘッダーで個別にオフにできます。",
+      "tags": [
+        "API",
+        "OpenTelemetry",
+        "Batch"
+      ]
+    },
+    {
+      "id": "2026-12-10-claude-code-v2-1-345",
+      "date": "2026-12-10",
+      "source": "claude-code",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "title_ja": "Claude Code 2.1.345:ワークフロー再開とplan modeの変更",
+      "summary_ja": "失敗または停止したワークフローを`/workflows`で`p`キーを押して再開できるようになり、完了済みのエージェントは再実行されません。plan modeではExplore/Planエージェントを使うかをClaudeが判断し、進め方が不明確なときだけplan modeを提案するようになりました。`/release-notes`は`/changelog`に改名され、auto modeではsandbox内のBashコマンドも他と同様にチェックされるようになりました。ほかに、フック入力への`model`と`context_window.context_window_size`の追加、VS Codeでの最近のターミナル出力・開いているタブを参照するツールなどが含まれます。",
+      "usage_example_ja": "長いワークフローが途中で止まっても、完了済みの部分をやり直さずに再開できるので、限られた作業時間での手戻りが減ります。`sandbox.autoAllowBashIfSandboxed`に頼ってauto modeを回している場合は、確認が増える可能性があるので設定を見直しておくとよいでしょう。",
+      "tags": [
+        "Claude Code",
+        "ワークフロー",
+        "auto mode"
+      ]
+    },
+    {
+      "id": "2026-12-09-claude-code-v2-1-341",
+      "date": "2026-12-09",
+      "source": "claude-code",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "title_ja": "Claude Code 2.1.341:sandboxが保存済みログインを既定で非参照に",
+      "summary_ja": "sandbox内のコマンドは、保存済みのSSH・クラウドなどのログイン情報を既定で読まなくなりました(`sandbox.filesystem.allowRead`で個別に、`sandbox.credentials.preset`を`\"none\"`にすると全て許可)。`claude -p`は別アカウントやAPIキーのセッションを続行する前に停止するようになり(順次展開)、`--allow-account-switch`で続行できます。ゲートウェイ向けにHTTPヘッダーを追加するコマンドを指定する`customHeadersHelper`設定が追加され、`/compact`などの要約処理も高速化されました。",
+      "usage_example_ja": "sandbox内でgit pushやクラウドCLIを使っているスクリプトは、認証情報が読めず失敗する可能性があります。一人AI会社の自動化でも、必要な認証情報だけ`allowRead`で明示的に許可する形にしておくと安全性と動作を両立できます。",
+      "tags": [
+        "Claude Code",
+        "sandbox",
+        "セキュリティ"
+      ]
+    },
     {
       "id": "2026-12-09-platform-async-tools",
       "date": "2026-12-09",
