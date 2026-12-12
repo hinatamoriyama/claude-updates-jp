@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-11T09:00:00+09:00",
+  "last_checked": "2026-12-12T09:00:00+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,62 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-11-claude-apps-dispatch-retired",
+      "date": "2026-12-11",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/dispatch-is-now-retired",
+      "title_ja": "Claude CoworkのDispatchが提供終了",
+      "summary_ja": "Claude CoworkのDispatchが全ユーザー向けに提供終了となりました。Dispatchでのメッセージ送信はできなくなり、Dispatchで作成したスケジュールタスクもPC上で実行されなくなります。代替として、クラウドで動くCoworkや、対象プランのProjects(ベータ)が案内されています。Dispatchのメモリ・チャット・タスク一覧は自動では移行されず、Dispatchを使っていたPCの「設定 > デスクトップアプリ」から、退役通知の表示後少なくとも30日間ダウンロード(Pro・Max・Ultraではプライベートプロジェクトへのコピーも可)できます。",
+      "usage_example_ja": "Dispatchでスマホから作業を振っていた場合は、まずメモリとタスク一覧を早めにエクスポートし、定期タスクはクラウド版Coworkなどに作り直すのが安全です。週数時間の運用だと止まったことに気づきにくいので、定期実行が動いているか一度確認しておくとよいでしょう。",
+      "tags": [
+        "Cowork",
+        "Dispatch",
+        "提供終了"
+      ]
+    },
+    {
+      "id": "2026-12-11-claude-apps-status-page-request-uptime",
+      "date": "2026-12-11",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/status-page-uptime-from-requests",
+      "title_ja": "ステータスページの稼働率がリクエスト成功率ベースに",
+      "summary_ja": "Claudeのステータスページの稼働率が、掲載されたインシデントではなく、5分ごとのリクエスト成功率から算出されるようになりました(インシデントベースの稼働率も引き続き表示)。稼働率はClaude APIのモデルクラスごと、claude.ai、Claude Codeで別々に表示されます。529を含むサーバーエラーは失敗として数え、429を含むクライアントエラーは除外されます。日次・月次の稼働率データはダウンロードでき、顧客のSLAは変わりません。",
+      "usage_example_ja": "自動化した処理が失敗したとき、ステータスページで該当モデルクラスやClaude Codeの成功率を見れば、自分側の問題かサービス側の問題かを切り分けやすくなります。月次データを落としておけば、モデル選びや再試行設計の参考にもできます。",
+      "tags": [
+        "ステータスページ",
+        "稼働率",
+        "運用"
+      ]
+    },
+    {
+      "id": "2026-12-10-claude-apps-artifact-invites-existing-account",
+      "date": "2026-12-10",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/accept-artifact-invites-existing-account",
+      "title_ja": "アーティファクトの招待を既存アカウントで受諾可能に",
+      "summary_ja": "アーティファクトへの招待が、Claudeで使っていないメールアドレス宛てに届いた場合でも、既存のClaudeアカウントでサインインしたまま受諾できるようになりました。これまでは招待先アドレスのClaudeアカウントが必要でした。Pro・Max・Ultraプランのユーザーが所有するアーティファクトが対象で、会社のドメイン制限は引き続き適用されます。",
+      "usage_example_ja": "作ったアーティファクトを外部の協力者に共有するとき、相手が仕事用・個人用など別のアドレスでClaudeを使っていても、招待をやり直さずに参加してもらえます。",
+      "tags": [
+        "アーティファクト",
+        "共有",
+        "claude.ai"
+      ]
+    },
+    {
+      "id": "2026-12-10-anthropic-news-risk-report-updates",
+      "date": "2026-12-10",
+      "source": "anthropic-news",
+      "source_url": "https://www.anthropic.com/news/risk-report-updates",
+      "title_ja": "2026年8月リスクレポートの評価を更新",
+      "summary_ja": "Anthropicは、2026年8月のRisk Reportのうち、ミスアラインメントと自動化されたAI研究開発(AI R&D)のリスク評価を更新しました。壊滅的なミスアラインメントのリスクは「very low」から「low」へ引き上げられ、理由は現行の最良モデルの能力向上で、内部インシデントや不整合な振る舞いの観測によるものではないとしています。AI R&Dのリスクは「low」から「uncertain」に変更されました。対策として、次のフロンティアモデルの事前学習を1月まで延期することや、新モデルを能力研究に使う前の14日間の待機期間の試行などが挙げられています。",
+      "usage_example_ja": "日々の利用方法が直接変わる発表ではありませんが、Anthropicが能力向上に対してどのような判断・対策をとっているかを知る一次情報です。AIに任せる範囲を考えるときの背景知識として目を通しておく価値があります。",
+      "tags": [
+        "安全性",
+        "リスク評価",
+        "Anthropic"
+      ]
+    },
     {
       "id": "2026-12-10-claude-apps-claude-duet-ga",
       "date": "2026-12-10",
