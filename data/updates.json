@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-12T09:00:00+09:00",
+  "last_checked": "2026-12-13T09:02:00+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,34 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-11-claude-code-v2-1-346",
+      "date": "2026-12-11",
+      "source": "claude-code",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "title_ja": "Claude Code 2.1.346:OTel強化とサンドボックス変更",
+      "summary_ja": "macOSで`sandbox.allowNewRepositories`を有効にすると、サンドボックス内のコマンドがプロジェクト内でgitリポジトリをcloneまたは作成できるようになりました。OpenTelemetryのスパンに`error.type`・リクエスト設定・ツール名が含まれ、失敗したターンはエラーステータスになります。`claude mcp get`はシークレットのヘッダー・環境変数の値を`[REDACTED]`と表示し、50,000文字を超えるバックグラウンドMCPツールの結果はファイルに保存されます。Linuxではサンドボックスが`PATH`上の他のバージョンより優先してシステムの`bwrap`と`socat`を使う破壊的変更があり、10分を超える`timeout`のコマンドが`claude -p`やクラウドセッションで早期に止まる不具合なども修正されました。",
+      "usage_example_ja": "`claude mcp get`の出力からトークンを読み取るスクリプトを使っている場合は動かなくなるため、事前に見直すと安全です。日次Routineのように長時間コマンドをクラウドで回す運用では、10分超のtimeoutが効くようになった点が安定性の向上につながります。",
+      "tags": [
+        "Claude Code",
+        "サンドボックス",
+        "OpenTelemetry"
+      ]
+    },
+    {
+      "id": "2026-12-11-platform-compliance-api-delete-projects",
+      "date": "2026-12-11",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "Compliance APIで新プロジェクトの削除が可能に",
+      "summary_ja": "Compliance APIで、新しいプロジェクト機能のプロジェクトとそのファイルを削除できるようになりました。プロジェクトを削除するとリモートセッションも削除され、そこで継続しているチャットに影響する場合があります。必要なデータは事前にエクスポートするよう案内されています。",
+      "usage_example_ja": "Enterprise組織で退職者や終了案件のプロジェクトをまとめて整理する際、管理者がAPIで削除まで自動化できます。個人運用では直接使う機会は少ないものの、削除がセッションにも及ぶ点は覚えておくとよいでしょう。",
+      "tags": [
+        "Compliance API",
+        "プロジェクト",
+        "Enterprise"
+      ]
+    },
     {
       "id": "2026-12-11-claude-apps-dispatch-retired",
       "date": "2026-12-11",
