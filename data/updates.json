@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-14T09:02:00+09:00",
+  "last_checked": "2026-12-15T09:05:00+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,89 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-14-platform-plugins-api-ga",
+      "date": "2026-12-14",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "Plugins APIが一般提供に(ベータヘッダー不要)",
+      "summary_ja": "Plugins APIがベータを終了し、`ce-plugins-2026-09-01`ベータヘッダーが不要になりました。ヘッダーなしのリクエストには有効な`anthropic-version`ヘッダーが必要です。`content_scan.reason`の値はハイフン区切りからアンダースコア区切り(例:`credential-exposure`→`credential_exposure`)に変わり、ベータヘッダーを送る既存のSDK・`ant` CLIでは引き続きハイフンが返ります。Claude Enterpriseの組織は、APIでプラグインの棚卸し、自前のパイプラインからの新バージョン公開、プラグインごとの利用者管理ができます。",
+      "usage_example_ja": "`content_scan.reason`の値を文字列比較しているコードがあれば、アップグレード前に両方の表記に対応させておくと安全です。Enterprise向けの機能のため、個人運用では直接の影響は小さめです。",
+      "tags": [
+        "API",
+        "プラグイン",
+        "Enterprise"
+      ]
+    },
+    {
+      "id": "2026-12-14-claude-apps-auto-model-router-beta",
+      "date": "2026-12-14",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/auto-model-router-beta",
+      "title_ja": "モデルを自動選択する「Auto」ルーターがベータ提供",
+      "summary_ja": "対象のClaude Enterprise組織の管理者が、新しいチャットごとに最初のメッセージに応じてHaiku 5.5・Sonnet 5.5・Opus 5.5のいずれかと努力レベル(effort)を選ぶベータのルーター「Auto」を有効にできるようになりました。Organization settings > Modelsで有効化し、組織全体または特定のカスタムロールの既定にできます。各チャットは選ばれたモデルの標準料金で課金され、有効化するとこれら3モデルの既存のモデル・effort制限は上書きされます。メンバーは手動でモデルを切り替えることもできます。",
+      "usage_example_ja": "Enterprise限定の機能ですが、「質問の難しさに応じてモデルとeffortを使い分ける」という考え方は、個人でAPIを使う際のコスト設計(軽い処理はHaiku、重い処理はOpus)の参考になります。",
+      "tags": [
+        "claude.ai",
+        "モデル",
+        "Enterprise"
+      ]
+    },
+    {
+      "id": "2026-12-14-claude-apps-move-chats-into-projects",
+      "date": "2026-12-14",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/move-chats-into-projects",
+      "title_ja": "既存のチャットをプロジェクトへ移動可能に(ベータ)",
+      "summary_ja": "Pro・Max・Ultraプランのユーザーが、自分のチャットをプライベートなプロジェクトへ移動できるようになりました(ベータ)。チャットのオプションメニューから「Move to project」を選び、移動先のプロジェクトを指定します。新しいProjectsとともに段階的に展開中で、移動は取り消せません。",
+      "usage_example_ja": "思いつきで始めた相談チャットが本格的な案件になったとき、後から該当プロジェクトにまとめて文脈を一か所に集約できます。移動は元に戻せないため、移動先を確認してから実行するのが安全です。",
+      "tags": [
+        "claude.ai",
+        "Projects",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-14-claude-apps-home-screen-widgets",
+      "date": "2026-12-14",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/home-screen-widgets-from-claude",
+      "title_ja": "Claudeにホーム画面ウィジェットを作ってもらえるように(ベータ)",
+      "summary_ja": "iPhone・iPad・AndroidのClaudeアプリで、チャットで頼むと自分専用のホーム画面ウィジェットをClaudeが作成できるようになりました(Pro・Max・Ultraプラン、ベータ)。アクセスを許可すると、ウィジェットはアプリを閉じていてもコネクタやWebサイトを使ったり、Claudeに問い合わせたりできます。iOS/iPadOS 26.4以降、Android 12以降が必要で、ウィジェットからの問い合わせは利用上限にカウントされます。",
+      "usage_example_ja": "例えば「公開中サイトの最終更新日や今日のタスクを表示するウィジェット」を作っておけば、スマホのホーム画面から運用状況をすぐ確認できます。問い合わせが利用上限を消費する点には注意が必要です。",
+      "tags": [
+        "モバイル",
+        "ウィジェット",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-11-claude-apps-tags-on-chats-sessions-beta",
+      "date": "2026-12-11",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/tags-on-chats-and-sessions-beta",
+      "title_ja": "チャット・セッションへのコストコードタグ付け(ベータ)",
+      "summary_ja": "対象のClaude Enterprise組織のユーザーが、チャット・Claude Codeセッション・Coworkタスクに「CC-1042」のようなコストコードのタグを付けられるようになりました(ベータ)。メッセージ欄の「+」>「Tags」または`/tags`で付与し、管理者は「Spend by tag」ページでタグ別の支出を確認できます。既定ではオフで、Ownerが Organization settings > Organization > Tags で「Chats and sessions」を「Optional」に設定すると有効になります。",
+      "usage_example_ja": "Enterprise向けの機能ですが、案件・プロダクト単位でAI利用コストを把握する発想は、個人でも複数サービスを運営する際のコスト管理の参考になります。",
+      "tags": [
+        "Enterprise",
+        "コスト管理",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-11-claude-apps-full-microsoft-365-files",
+      "date": "2026-12-11",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/request-full-microsoft-365-files",
+      "title_ja": "Microsoft 365コネクタで元ファイルごと取得可能に",
+      "summary_ja": "ファイルを保存できるClaudeアプリで、Microsoft 365コネクタから抽出テキストだけでなく完全なファイルを取得できるようになりました。Claudeはセッション内に保存したファイルのコピーを使って作業します。Pro・Max・Ultraプランと、対象のTeam・Enterprise組織向けに一般提供として順次展開中です。",
+      "usage_example_ja": "OneDriveやSharePointにあるExcelやPowerPointを、書式や構造を保ったまま読み込んで加工・分析させたい場合に役立ちます。",
+      "tags": [
+        "コネクタ",
+        "Microsoft 365"
+      ]
+    },
     {
       "id": "2026-12-11-claude-apps-also-shipped-dec-7-11",
       "date": "2026-12-11",
