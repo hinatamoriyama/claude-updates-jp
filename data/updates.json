@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-15T09:05:00+09:00",
+  "last_checked": "2026-12-16T09:05:00+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,171 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-16-platform-tracing-advisor-compaction",
+      "date": "2026-12-16",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "APIトレースがadvisorツールとコンパクションに対応",
+      "summary_ja": "APIトレース(OpenTelemetry)がadvisorツールによるモデル呼び出しを記録するようになり、各呼び出しにadvisorのモデルとトークン使用量を含む`anthropic.model_request`スパンが付きます。また、Managed Agentsセッションのコンパクションもトレース対象になり、コンパクションのモデルとトークン使用量はそのモデルリクエストのスパン側に記録されるようになりました。コンパクションスパンからこれらを読んでいるクエリは更新が必要です。",
+      "usage_example_ja": "advisorツールやManaged Agentsを使っている場合、隠れがちな追加呼び出しのトークン消費をトレースで可視化でき、少人数運用でのコスト把握に役立ちます。既存のダッシュボードがコンパクションスパンを参照していれば修正しておきましょう。",
+      "tags": [
+        "API",
+        "トレース",
+        "Managed Agents"
+      ]
+    },
+    {
+      "id": "2026-12-15-platform-limited-sandbox-api-restrictions",
+      "date": "2026-12-15",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "limitedサンドボックスからのAPI呼び出し制限を拡大",
+      "summary_ja": "Claude APIは、ネットワークアクセスが`limited`のClaude Managed Agentsクラウドサンドボックスからの呼び出しについて、他組織のAPIキーやトークンを使う呼び出しなど、拒否する対象を広げ始めました。エラーは段階的に各サンドボックスに展開されます。対象となる呼び出しと移行方法は「Claude API restrictions in limited sandboxes」のドキュメントにまとめられています。",
+      "usage_example_ja": "Managed Agentsのサンドボックス内からClaude APIを直接呼んでいるエージェントがあれば、どの呼び出しが対象かをドキュメントで確認し、エラーが届く前に移行しておくと安心です。",
+      "tags": [
+        "API",
+        "Managed Agents",
+        "注意"
+      ]
+    },
+    {
+      "id": "2026-12-15-platform-tracing-gcp-openai-mcp",
+      "date": "2026-12-15",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "APIトレースがGoogle Cloud・OpenAI互換・MCPに拡大",
+      "summary_ja": "APIトレースがClaude Models on Google Cloud(Anthropic managed)でも利用可能になり、`roles/claude.admin`ロールでConsoleまたはAdmin APIからOpenTelemetryの送信先を追加できます。OpenAI互換エンドポイント(`POST /v1/chat/completions`)へのリクエストも`anthropic.chat.completions.create`スパンで記録されます。さらに、APIがMCPサーバーへ送る`initialize`・`tools/list`・`tools/call`などのリクエストや通知にもMCPクライアントスパンが付き、サーバーが受け取る`traceparent`はそのスパンを参照します。",
+      "usage_example_ja": "自作MCPサーバーをAPI経由で使っている場合、APIからのツール呼び出しとサーバー側のログを`traceparent`で突き合わせられ、不具合の切り分けが楽になります。",
+      "tags": [
+        "API",
+        "トレース",
+        "MCP"
+      ]
+    },
+    {
+      "id": "2026-12-15-platform-terraform-breaking-changes",
+      "date": "2026-12-15",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "Terraformプロバイダー最新版に破壊的変更",
+      "summary_ja": "最新のTerraformプロバイダーのリリースには破壊的変更が含まれ、一部の引数・属性がオブジェクト型になりました。文字列として設定すると`terraform plan`が止まり、文字列と比較している場合はエラーにならないままリソースの変更・削除・作成が起きる可能性があります。対象一覧と移行手順はプロバイダーのCHANGELOGに記載されています。",
+      "usage_example_ja": "TerraformでClaude関連リソースを管理しているなら、バージョンを固定したうえでCHANGELOGを確認し、planの差分をよく見てから上げるのが安全です。",
+      "tags": [
+        "Terraform",
+        "破壊的変更",
+        "注意"
+      ]
+    },
+    {
+      "id": "2026-12-15-claude-apps-voice-in-claude-code",
+      "date": "2026-12-15",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/voice-conversations-in-claude-code",
+      "title_ja": "Claude Code(Web・デスクトップ)で音声会話がベータ提供",
+      "summary_ja": "Web版とデスクトップ版のClaude Codeで、Claudeと音声で会話できるようになりました。Pro・Max・Ultra・Teamプランでベータ提供されています。",
+      "usage_example_ja": "手が離せないときや設計を口頭で相談したいときに、話しかけながらClaude Codeに作業方針を伝えるといった使い方ができそうです。",
+      "tags": [
+        "Claude Code",
+        "音声",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-15-claude-apps-ssh-sessions-desktop-ga",
+      "date": "2026-12-15",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available",
+      "title_ja": "Claude DesktopのSSHセッションが一般提供に",
+      "summary_ja": "Claude DesktopのCodeタブから、自分で管理するリモートマシン上でClaude Codeを動かせるSSHセッションが一般提供になりました。",
+      "usage_example_ja": "VPSや自宅サーバーで動かしているサービスの調査・修正を、デスクトップアプリからそのままClaude Codeに任せられます。",
+      "tags": [
+        "Claude Desktop",
+        "Claude Code",
+        "SSH"
+      ]
+    },
+    {
+      "id": "2026-12-15-claude-apps-mcp-events-beta",
+      "date": "2026-12-15",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code",
+      "title_ja": "Claude CodeがMCPサーバーのイベントに反応可能に(ベータ)",
+      "summary_ja": "Claude CodeがMCPサーバーから届くイベントに反応する仕組みがベータとしてテストされています。Anthropicはこの機能についてフィードバックを求めています。",
+      "usage_example_ja": "外部サービスの通知をMCPサーバー経由で受け取り、Claude Codeが自動で対応を始めるような、イベント駆動の小さな自動化を試せる可能性があります。",
+      "tags": [
+        "Claude Code",
+        "MCP",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-15-claude-apps-salesforce-ga",
+      "date": "2026-12-15",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/salesforce-in-claude-is-generally-available",
+      "title_ja": "Salesforce in Claudeが一般提供に",
+      "summary_ja": "Salesforce in ClaudeがTeam・Enterpriseプランで一般提供になり、Marketing、Revenue Cloud、B2B Commerce向けの新しいスキルが追加されました。",
+      "usage_example_ja": "Team/Enterprise向けのため個人運用への直接の影響は小さいですが、SalesforceのデータをClaudeの会話内で扱う業務では活用できます。",
+      "tags": [
+        "連携",
+        "Salesforce",
+        "Team/Enterprise"
+      ]
+    },
+    {
+      "id": "2026-12-15-anthropic-news-disrupting-deceptive-recruitment",
+      "date": "2026-12-15",
+      "source": "anthropic-news",
+      "source_url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "title_ja": "ロシア軍向け欺瞞的リクルート活動でのClaude悪用を阻止",
+      "summary_ja": "Anthropicは、2026年9月に自動検知で見つかったアカウントを起点に、外国人をロシア軍に勧誘する作戦を特定したと発表しました。モスクワのソフトウェア企業を隠れ蓑にした少なくとも52人が、ジンバブエやエクアドルなどの求職者に非戦闘職と高額報酬をうたって勧誘しており、Claudeは主に勧誘用CRMやスクリプト、給与表などの裏方業務に使われていました(文書偽造などの依頼は拒否)。Anthropicはアカウントを停止し、新たな検知手法の開発、他プラットフォームや政府との指標共有、MetaやOpenAIとの連携を行いました。",
+      "usage_example_ja": "AIの悪用対策の実例として、自社サービスに生成AIを組み込む際の利用規約や不正検知の考え方の参考になります。",
+      "tags": [
+        "安全性",
+        "脅威インテリジェンス"
+      ]
+    },
+    {
+      "id": "2026-12-15-anthropic-news-embedded-evaluators-principles",
+      "date": "2026-12-15",
+      "source": "anthropic-news",
+      "source_url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+      "title_ja": "独立評価者をAI企業内に置く法制度への7原則を提案",
+      "summary_ja": "Anthropicは、独立した評価者がフロンティアAI企業の内部で破滅的リスクを評価することを求める法律について、7つの原則を提案しました。評価対象は制御喪失、AI研究の自動化、生物兵器、攻撃的サイバー作戦、モデル重みの窃取など重大なリスクに絞り、評価者は社内安全チームと同等のアクセスを持ち、中立的で証拠に基づく報告書を公表するとしています。政府は通常、開発者に是正の機会を与えた上で評価結果に基づき対応でき、要件はライセンス制度を通じて段階的に導入されるとしています。",
+      "usage_example_ja": "AI規制の議論の方向性を把握する資料として、将来の利用規約やAPI提供条件の変化を見通す参考になります。",
+      "tags": [
+        "政策",
+        "安全性"
+      ]
+    },
+    {
+      "id": "2026-12-14-claude-code-v2-1-347",
+      "date": "2026-12-14",
+      "source": "claude-code",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "title_ja": "Claude Code v2.1.347:/eval-builderや破壊的変更多数",
+      "summary_ja": "`/code-review`を過去のPRで試して`REVIEW.md`の変更効果を確かめる`/eval-builder`(有料プランでベータ)が追加されました。auto modeがブロックした操作を許可するプロンプト(`ctrl+x y`で常に許可、`ctrl+x o`で今回のみ)や、ホームフォルダやディスク全体を`rm`しようとするのを拒否するチェック(macOS・Linux・WSL)も加わりました。破壊的変更として、`CLAUDE_CONFIG_DIR`設定時に`~/.claude`の指示が読み込まれなくなる、`xargs`経由の`rm`などは`Bash(rm *)`のような許可ルールの対象外になる、Agent SDKアプリやGitHub Actionsで`$`や括弧を含む読み取り専用Bashコマンドに許可が必要になる、などがあります。",
+      "usage_example_ja": "`CLAUDE_CONFIG_DIR`やBash許可ルール、GitHub Actionsでの自動実行を使っている場合は、アップデート後に挙動が変わらないか確認しましょう。`/eval-builder`はレビュー基準(`REVIEW.md`)を調整する際の効果測定に使えます。",
+      "tags": [
+        "Claude Code",
+        "破壊的変更",
+        "コードレビュー"
+      ]
+    },
+    {
+      "id": "2026-12-14-claude-apps-claude-design-built-in",
+      "date": "2026-12-14",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/claude-design-built-into-claude",
+      "title_ja": "Claude DesignがClaude本体に統合",
+      "summary_ja": "Claudeの同じ会話の中で、アイデアからデザインまで進められるようになりました。これに伴い、独立していたclaude.ai/designのサイトは2026年12月14日に閉鎖されました。",
+      "usage_example_ja": "サービスのLPやUI案を、企画の相談をしている会話の流れのままデザインに落とし込めます。claude.ai/designをブックマークしていた場合は通常のClaudeから使う形に切り替えましょう。",
+      "tags": [
+        "Claude Design",
+        "デザイン"
+      ]
+    },
     {
       "id": "2026-12-14-platform-plugins-api-ga",
       "date": "2026-12-14",
@@ -81,6 +246,19 @@
         "モバイル",
         "ウィジェット",
         "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-13-claude-apps-vs-code-terminal",
+      "date": "2026-12-13",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs",
+      "title_ja": "VS Codeのターミナル出力についてClaudeに質問可能に",
+      "summary_ja": "VS Codeで、ターミナルの出力をプロンプトに貼り付けなくても、ビルドが失敗した理由などをClaudeに尋ねられるようになりました。",
+      "usage_example_ja": "ビルドやテストが落ちたとき、長いログをコピーせず「なぜ失敗した?」と聞くだけで原因調査を始められ、短時間の作業でも手間が減ります。",
+      "tags": [
+        "Claude Code",
+        "VS Code"
       ]
     },
     {
