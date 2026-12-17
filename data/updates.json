@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-16T09:05:00+09:00",
+  "last_checked": "2026-12-17T09:05:00+09:00",
   "sources": [
     {
       "key": "platform",
@@ -28,6 +28,104 @@
   ],
   "items": [
     {
+      "id": "2026-12-16-platform-opentelemetry-ga",
+      "date": "2026-12-16",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "Claude PlatformのOpenTelemetryエクスポートが正式提供",
+      "summary_ja": "OpenTelemetryエクスポートがベータを終了し、テレメトリ送信先APIで`telemetry-destinations-2026-08-11`ベータヘッダーが不要になりました。移行手順は「Migrate from the beta」にまとめられています。あわせてCompliance APIのActivity Feedでは、テレメトリ送信先の作成・更新アクティビティにURLのスキーム・ホスト・ポートのみが記録されるようになりました(変更前の記録は全URLのまま)。",
+      "usage_example_ja": "ベータヘッダー付きで送信先を設定しているスクリプトやTerraformがあれば、ヘッダーを外す形に整理しておくと今後の変更に強くなります。既存の監視基盤にClaudeのリクエストを流して、少人数でもコストや遅延を一元的に見られます。",
+      "tags": [
+        "API",
+        "トレース",
+        "GA"
+      ]
+    },
+    {
+      "id": "2026-12-16-platform-sign-in-with-claude-beta",
+      "date": "2026-12-16",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "「Claudeでサインイン」がベータ提供開始",
+      "summary_ja": "自分のコネクタ・アプリ・Webサイトで、ユーザーがClaudeアカウントを使ってサインアップ/サインインできる「Sign in with Claude」がベータで公開されました。Claude Consoleでアクセス申請なしにサインイン用アプリを作成でき、最大10人のテストユーザーで試した後、審査に提出して公開できます。claude.comの変更履歴でも、対応プラグインへのClaudeアカウントでのサインインがベータとして告知されています。",
+      "usage_example_ja": "個人開発のWebアプリやMCPコネクタに独自の会員登録を作らず、Claudeアカウントでのログインを用意できます。まずはテストユーザー枠で自分のツールに組み込んで動作を確かめるとよいでしょう。",
+      "tags": [
+        "API",
+        "認証",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-16-platform-rust-sdk-beta",
+      "date": "2026-12-16",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "Claude APIのRust SDKがパブリックベータ",
+      "summary_ja": "Rust SDKがパブリックベータとして公開され、`cargo add anthropic`でcrates.ioからインストールできます。型付きのリクエスト/レスポンス、ストリーミング、構造化出力、リトライ、ページネーション、OpenTelemetryトレースに対応し、APIキー・Workload Identity Federation・`ant` CLIプロファイルで認証できます。Amazon Bedrock、Claude Platform on AWS、Google Cloud、Microsoft Foundryでも動作し、1.0までのマイナーリリースには破壊的変更が含まれる可能性があります。",
+      "usage_example_ja": "Rustで書いたCLIツールや常駐プロセスから、非公式クレートに頼らず公式SDKでClaudeを呼べます。ベータ期間中はバージョンを固定して使うと安心です。",
+      "tags": [
+        "SDK",
+        "Rust",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-16-platform-usage-cost-by-tag",
+      "date": "2026-12-16",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "使用量・コスト分析APIがタグ別集計に対応",
+      "summary_ja": "Usage and Cost Analytics APIで、コストコードなどのタグごとに、プロジェクトやプロジェクト外のチャット・セッションをまたいで使用量とコストを集計できるようになりました。対象となるClaude Enterprise組織向けのベータ機能です。",
+      "usage_example_ja": "Enterprise組織で部署や案件ごとにタグを付けていれば、コスト配分のレポートを自動で作れます。個人利用では対象外ですが、将来組織運用に移る際の参考になります。",
+      "tags": [
+        "Enterprise",
+        "コスト管理",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-16-claude-apps-mcp-tunnels-ga",
+      "date": "2026-12-16",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog",
+      "title_ja": "Claude EnterpriseでMCPトンネルが正式提供",
+      "summary_ja": "プライベートネットワーク内のMCPサーバーにClaudeを接続できるMCPトンネルが、Claude Enterpriseで一般提供になりました。同日、Claude Desktop(3P)では管理対象のHTTP MCPサーバーへのファイル送信と、サーバーが返すファイルの保存にも対応しています。",
+      "usage_example_ja": "社内ネットワークに置いたデータベースや業務システムのMCPサーバーを、外部公開せずにClaudeから使えます。Enterprise環境での導入検討時の選択肢になります。",
+      "tags": [
+        "MCP",
+        "Enterprise",
+        "GA"
+      ]
+    },
+    {
+      "id": "2026-12-16-claude-apps-microsoft-365-updates",
+      "date": "2026-12-16",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog",
+      "title_ja": "Claude for PowerPoint並列生成とWordの修正一覧",
+      "summary_ja": "Claude for PowerPointが複数のスライドを並列に作成するようになり、デッキ全体が速く返るようになりました。Claude for Wordでは、相手方の修正履歴に対するClaudeの編集が一か所に一覧表示され、承認・却下できる変更履歴として示されます。また、Enterprise管理者向けのセキュリティセンターがExcel・Word・PowerPoint・OutlookのClaude for Microsoft 365をカバーするようになりました。",
+      "usage_example_ja": "提案資料のたたき台をPowerPointで一気に作る作業が短時間で済むようになります。契約書のやり取りでは、Wordで相手の修正に対するClaudeの対応を一覧で確認してから取り込めます。",
+      "tags": [
+        "Microsoft 365",
+        "PowerPoint",
+        "Word"
+      ]
+    },
+    {
+      "id": "2026-12-16-anthropic-news-model-hardware-standard-arm",
+      "date": "2026-12-16",
+      "source": "anthropic-news",
+      "source_url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "title_ja": "Model Hardware StandardをArmと共同で拡張",
+      "summary_ja": "Anthropicは、HHMI Janelia Research CampusとArmとともに、AIエージェントが物理デバイスを安全に操作するための仕様Model Hardware Standard(MHS、リサーチプレビュー)を拡張したと発表しました。単体デバイスから大規模なフリートまで対応し、低メモリ・低消費電力のチップ上でも動作します。Infineon、NXP、Universal Robots、AWS(Strands Agents)、Oracleなどが対応や検討を進めており、MHSのオープンソース化に向けた準備が進んでいます。",
+      "usage_example_ja": "センサーやロボットをエージェントから操作する構想がある場合、オープンソース化の続報を追っておくと、メーカー独自APIに縛られない構成を検討できます。",
+      "tags": [
+        "ハードウェア",
+        "エージェント",
+        "標準化"
+      ]
+    },
+    {
       "id": "2026-12-16-platform-tracing-advisor-compaction",
       "date": "2026-12-16",
       "source": "platform",
@@ -39,6 +137,34 @@
         "API",
         "トレース",
         "Managed Agents"
+      ]
+    },
+    {
+      "id": "2026-12-15-claude-code-v2-1-348",
+      "date": "2026-12-15",
+      "source": "claude-code",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "title_ja": "Claude Code v2.1.348リリース",
+      "summary_ja": "`UserPromptSubmit`フックの入力に、プロンプトに添付された画像・文書を示す`attachments`が追加されました。自動メモリの`MEMORY.md`は厳守すべき指示としては扱われなくなり、厳格なルールは`CLAUDE.md`に書くよう変更されています。`/code-review`はOpus 5.5とFable(max未満のeffort)で見落としバグの探索を重視し軽微な指摘を隠すようになり、Artifactツールの公開上限は23 MiBに拡大しました。v2.1.347で生じたゲートウェイ経由の403/400エラーやHTTP MCPサーバーのツール消失など、72件の不具合修正も含まれます。",
+      "usage_example_ja": "自動メモリに「必ず守るルール」を書いていた場合は、`CLAUDE.md`へ移しておくと日次の自動実行でも挙動が安定します。軽微な指摘も見たいときは`/code-review --include-nits`を使いましょう。",
+      "tags": [
+        "Claude Code",
+        "フック",
+        "メモリ"
+      ]
+    },
+    {
+      "id": "2026-12-15-claude-apps-claude-profiles-max",
+      "date": "2026-12-15",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog",
+      "title_ja": "MaxプランでClaudeプロフィールが利用可能に",
+      "summary_ja": "Maxプランの利用者が、自分のClaudeプロフィールとユーザー名を持てるようになりました(ベータ)。同日、Claude Desktop(3P)ではDesignとSlidesが一般提供となっています。",
+      "usage_example_ja": "Maxプランで作成物を共有する機会が多い場合、プロフィールとユーザー名を設定しておくと共有相手に誰の作成物かが伝わりやすくなります。",
+      "tags": [
+        "claude.ai",
+        "プロフィール",
+        "ベータ"
       ]
     },
     {
