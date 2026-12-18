@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-17T09:05:00+09:00",
+  "last_checked": "2026-12-18T09:05:00+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,118 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-17-anthropic-news-claude-conjectures",
+      "date": "2026-12-17",
+      "source": "anthropic-news",
+      "source_url": "https://www.anthropic.com/conjectures",
+      "title_ja": "生物学の未検証仮説カタログ「Claude Conjectures」公開",
+      "summary_ja": "Anthropicの分子生物学チームが、Claudeエージェントのチームに公開ゲノム・タンパク質データを解析させて得た候補から数百件を厳選し、科学者が精査した「コンジェクチャー(強い証拠はあるが実験で未確認の主張)」のオープンカタログとして公開しました。各項目には主張・根拠・重要性・推奨される追試が記載され、オープンソースのタンパク質構造アラインメントツールVIA-alignも公開されています。学術・非営利の研究者は検証実験の助成(1件あたり現金12万ドルと10万ドル分のClaudeクレジット、総額最大1億ドル)に応募でき、審査は1月第1週に始まります。",
+      "usage_example_ja": "研究用途でなくても、「多数のエージェントで候補を出し、別エージェントが批評・検証し、最後に人間が精査する」という構成は、一人AI会社でリサーチやアイデア出しをエージェントに任せる際のパイプライン設計の参考になります。",
+      "tags": [
+        "研究",
+        "エージェント",
+        "助成"
+      ]
+    },
+    {
+      "id": "2026-12-17-claude-apps-sheets-whiteboards-ga",
+      "date": "2026-12-17",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog",
+      "title_ja": "Claude Sheets・Whiteboardsが一般提供に",
+      "summary_ja": "Claudeにトラッカーや予算表、財務モデルを頼むと、自分・チーム・Claudeで共同編集できるスプレッドシートを作るClaude Sheetsが一般提供になりました。あわせて、チームがClaudeと共有ボード上でブレインストーミングできるClaude Whiteboardsも一般提供になっています。",
+      "usage_example_ja": "週5〜10時間の運用なら、タスク管理表や月次の収支表をClaude Sheetsで作らせて、そのままClaudeに更新や集計を頼む運用にすると、表のメンテナンス時間を減らせます。新サービスの構想はWhiteboardsでClaudeと壁打ちするのも手です。",
+      "tags": [
+        "Claude Apps",
+        "スプレッドシート",
+        "GA"
+      ]
+    },
+    {
+      "id": "2026-12-17-claude-apps-motion-claude-data-ga",
+      "date": "2026-12-17",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog",
+      "title_ja": "Claude Motionと Claude Dataの認定クエリ等が一般提供",
+      "summary_ja": "グラフ・テキスト・図形・画像をアニメーションにし、文言や数値、タイミングを後から変更できるClaude Motionが、TeamおよびEnterpriseプランで一般提供になりました。また、Claude Dataの認定クエリ(certified queries)とライブ共有もベータを終了し一般提供になりました。",
+      "usage_example_ja": "Teamプランを使っている場合、サービス紹介用の短いアニメーションや数値入りの説明動画をClaude Motionで作り、数値が変わったら差し替えるだけで更新できます。",
+      "tags": [
+        "Claude Apps",
+        "動画",
+        "GA"
+      ]
+    },
+    {
+      "id": "2026-12-17-claude-apps-quick-write-dictation",
+      "date": "2026-12-17",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog",
+      "title_ja": "他アプリで音声入力できる「quick write」ベータ",
+      "summary_ja": "macOS・Windows・Linux(X11)で、他のアプリ上でもClaudeで音声入力できる「quick write」がベータとして順次提供されています。話した内容はカーソル位置に入力されます。",
+      "usage_example_ja": "移動中や手が離せないときに、メモやIssueの下書き、ブログ記事のたたき台を声で入力しておくと、限られた作業時間を清書と判断に回せます。",
+      "tags": [
+        "Claude Apps",
+        "音声入力",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-17-platform-efs-for-customers",
+      "date": "2026-12-17",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "EFSを自社の顧客に提供可能に(ベータ)",
+      "summary_ja": "承認を受けた企業が、Enterprise Frontier Safeguards(EFS)を自社の対象顧客に提供できるようになりました(ベータ)。claude.comの変更履歴では、Claude上でサービスを構築する企業が、対象顧客にゼロデータ保持(ZDR)を提供できるようになったと説明されています。提供可能なプラットフォームはドキュメントの対応表で確認できます。",
+      "usage_example_ja": "個人開発の段階では直接関係しにくいものの、将来Claudeを組み込んだサービスを企業向けに提供する際は、データ保持の要件にこの仕組みで応えられる可能性があるため、選択肢として把握しておくとよいでしょう。",
+      "tags": [
+        "API",
+        "セキュリティ",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-17-claude-apps-smart-reports-mcp-beta",
+      "date": "2026-12-17",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog",
+      "title_ja": "Enterprise管理者向けSmart Reports MCPがベータ",
+      "summary_ja": "Claude Enterpriseの管理者が、組織でのClaudeの利用状況をチャットでClaudeに質問できるSmart Reports MCPがベータとして提供開始されました。",
+      "usage_example_ja": "Enterprise向けの機能のため個人運用では使う場面は少なめですが、「利用状況をダッシュボードではなく会話で聞く」というMCPの使い方は、自分のサービスの管理画面を設計する際の参考になります。",
+      "tags": [
+        "Enterprise",
+        "MCP",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-16-claude-code-v2-1-349",
+      "date": "2026-12-16",
+      "source": "claude-code",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "title_ja": "Claude Code 2.1.349:MCPイベント購読ベータなど",
+      "summary_ja": "MCPサーバーからのイベントを購読する機能がPro・Max・Ultraでオプトインのベータとして追加され、Claude APIのドキュメントを検索する組み込みプラグイン「Claude Platform」も追加されました。セッション内で同時に動くサブエージェントの既定上限が20から64(メモリ4GB以下では32)に引き上げられ、サンドボックスでは許可していないサイトへのコマンドが即座に失敗し、ターン後に許可を尋ねる方式に変わりました。スタンドアロンのClaude Designの終了に伴い`/design-login`などのコマンドが削除され、58件のバグ修正も含まれます(同日に2.1.350・2.1.351も公開)。",
+      "usage_example_ja": "Claude APIを使う機能を作るときは、組み込みのClaude Platformプラグインで最新ドキュメントを参照させれば、古い仕様で実装するミスを減らせます。サブエージェント上限の引き上げで、並列の調査やレビューも回しやすくなります。",
+      "tags": [
+        "Claude Code",
+        "MCP",
+        "サブエージェント"
+      ]
+    },
+    {
+      "id": "2026-12-16-claude-apps-multiple-google-accounts",
+      "date": "2026-12-16",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog",
+      "title_ja": "複数のGoogleアカウント接続に対応(ベータ)",
+      "summary_ja": "Gmail・Googleカレンダー・Googleドライブで、複数のアカウントを接続できるようになりました(ベータ、個人プラン向け)。1つのチャットで全受信トレイを検索したり、複数のカレンダーをまたいで会議の候補時間を探したりできます。",
+      "usage_example_ja": "個人用と事業用でGoogleアカウントを分けている場合でも、1つのチャットで両方のメールや予定をまとめて確認でき、作業可能な時間帯の把握がしやすくなります。",
+      "tags": [
+        "Claude Apps",
+        "Google",
+        "ベータ"
+      ]
+    },
     {
       "id": "2026-12-16-platform-opentelemetry-ga",
       "date": "2026-12-16",
