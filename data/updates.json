@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-18T09:05:00+09:00",
+  "last_checked": "2026-12-19T09:05:00+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,118 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-18-platform-mcp-tool-images-beta",
+      "date": "2026-12-18",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "MCPコネクタがツールの返す画像に対応(ベータ)",
+      "summary_ja": "`mcp-client-2026-11-21` ベータヘッダーを付けると、MCPツールが返した画像をClaudeが受け取れるようになりました。レスポンスの `mcp_tool_result` ブロックにも画像が含まれます。",
+      "usage_example_ja": "スクリーンショットやグラフ画像を返す自作MCPツールをAPI経由で使う場合、Claudeに画像の内容を直接確認させられます。例えば公開サイトの表示確認ツールの結果をClaudeにそのままレビューさせる、といった使い方が考えられます。",
+      "tags": [
+        "API",
+        "MCP",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-18-platform-tls-p384",
+      "date": "2026-12-18",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "API・Console・claude.aiのTLS証明書がP-384鍵へ移行",
+      "summary_ja": "Claude API、Claude Console、claude.aiの証明書がP-384鍵に移行します。ほとんどのクライアントは変更不要ですが、P-384非対応のTLS 1.2を使うクライアントやプロキシはTLS 1.3(推奨)またはP-384の有効化が必要です。Claude APIは将来TLS 1.3必須になる予定で、証明書ピンニングをしている場合はピンの確認が求められています。",
+      "usage_example_ja": "古いランタイムや社内プロキシ経由でAPIを呼んでいるスクリプトがあれば、TLS 1.3で接続できるかを一度確認しておくと、将来の接続エラーを未然に防げます。",
+      "tags": [
+        "API",
+        "セキュリティ",
+        "要対応"
+      ]
+    },
+    {
+      "id": "2026-12-18-claude-apps-auto-mode-changes-feb-2027",
+      "date": "2026-12-18",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/auto-mode-changes-february-16",
+      "title_ja": "2027年2月16日にauto modeの仕様変更、事前の更新が必要",
+      "summary_ja": "2027年2月16日以降、auto modeはサーバー側の安全チェックが必須となり、クライアント側チェックは機能しなくなります。最低バージョンはClaude Code 2.1.345、Claude Desktop 19.9903.1、Agent SDK(TypeScript 0.3.345/Python 0.2.192)、GitHub Actions `@v1`(v1.0.298以降)です。`claude -p` を使うスクリプト・CIや自己ホストランナーは更新が必要で、`CLAUDE_CODE_AUTO_MODE_SERVER=0` の設定は削除が求められます。LLMゲートウェイはリクエスト・レスポンスを改変せずClaudeモデルへ転送する必要があります。",
+      "usage_example_ja": "定期実行のRoutineやCIで `claude -p` やGitHub Actionsを使っている場合は、期限前にバージョンを確認しておくと、ある日突然エラーで止まる事態を避けられます。",
+      "tags": [
+        "Claude Code",
+        "auto mode",
+        "要対応"
+      ]
+    },
+    {
+      "id": "2026-12-18-claude-apps-self-hosted-agent-proxy-beta",
+      "date": "2026-12-18",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/proxy-for-self-hosted-claude-code",
+      "title_ja": "自己ホスト型Claude Code向けAgent Proxy(ベータ)",
+      "summary_ja": "自社ネットワーク内で動かすLinuxプログラムで、自己ホストランナー上のClaude Codeセッションが社内APIやツールを利用する際、セッション側に認証情報を渡さずに済みます。プロキシは各リクエストをAnthropicのサーバーで確認し、許可されたものにだけ認証情報を付けて転送します。対象は対象となるTeam/Enterprise組織で、Claude Tagの設定が必要です。ランナーの通信をプロキシ経由に強制するネットワークルールは別途必要です。",
+      "usage_example_ja": "個人開発では直接の出番は少ないですが、チームで自己ホストランナーを運用する場合、APIキーをセッション環境に置かずに社内サービスを呼ばせる構成が取れます。",
+      "tags": [
+        "Claude Code",
+        "セキュリティ",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-18-claude-apps-saved-logins-browser",
+      "date": "2026-12-18",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/saved-logins-for-browser-tasks",
+      "title_ja": "Claudeのブラウザ作業でログイン情報を保存可能に(ベータ)",
+      "summary_ja": "ブラウザ作業中にサイトへログインして「Save for next time」を選ぶと、以後Claudeのクラウドブラウザがそのサイトに自動でサインインできます。パスワードはブラウザが入力し、Claudeはパスワード欄を見ません。既定ではパスキーでロックされ毎回承認が必要で、「Always allow」にするとAnthropicが暗号鍵を保持する形になります。米国のPro/Max/Ultra向けに段階的に提供中です。同日、ブラウザ作業中にPINやAPIキーを安全なフォームで入力する機能と、Teamプランで二段階認証コードを承認後に入力する機能も追加されました。",
+      "usage_example_ja": "管理画面へのログインが必要な定型作業(例: 各種サービスのダッシュボード確認)をClaudeに任せる際、毎回ログインし直す手間を減らせます。重要なサービスは既定の都度承認のまま使うのが無難です。",
+      "tags": [
+        "ブラウザ操作",
+        "ベータ",
+        "セキュリティ"
+      ]
+    },
+    {
+      "id": "2026-12-18-claude-apps-project-tags-ga",
+      "date": "2026-12-18",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/project-tags-is-now-generally-available",
+      "title_ja": "プロジェクトタグが一般提供開始(Enterprise)",
+      "summary_ja": "対象となるClaude Enterprise組織で、プロジェクト・チャット・セッションに既存のコストコード等のタグを付け、支出の大半をタグ別に確認できる機能が一般提供になりました。",
+      "usage_example_ja": "Enterprise向けの機能のため個人運用には直接関係しませんが、部門・案件別にClaude利用コストを配賦したい組織で活用できます。",
+      "tags": [
+        "Enterprise",
+        "利用管理",
+        "GA"
+      ]
+    },
+    {
+      "id": "2026-12-17-claude-code-v2-1-352",
+      "date": "2026-12-17",
+      "source": "claude-code",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "title_ja": "Claude Code 2.1.352:スタック単位のコードレビュー等",
+      "summary_ja": "`/code-review --stack` で、ブランチとその土台となるブランチ群をまとめてレビューし、指摘をブランチ別に整理できるようになりました。設定ファイルでMCPツールの個別パラメータに対するdeny/askルール(例: `mcp__github__create_pull_request(repo:acme*)`)が書けるほか、管理者向けの `pluginRedirects` 設定、Claude Models on Google CloudでのFast mode対応も追加されました。カスタム証明書・TLS設定下の有料プランでは一部リクエストが `/v1/messages/` 配下のパスに送られるため、プロキシルールは `/v1/messages` プレフィックスで一致させる必要があります。",
+      "usage_example_ja": "ブランチを積み重ねて機能開発している場合、`/code-review --stack` で一括レビューできます。またGitHub MCPの操作を特定リポジトリに限定するルールを書いておけば、誤ったリポジトリへの書き込みを防げます。",
+      "tags": [
+        "Claude Code",
+        "コードレビュー",
+        "MCP"
+      ]
+    },
+    {
+      "id": "2026-12-17-claude-apps-live-translation-beta",
+      "date": "2026-12-17",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/claude-translates-face-to-face-conversations",
+      "title_ja": "Claudeが対面の会話を音声で通訳(ベータ)",
+      "summary_ja": "異なる言語を話す2人が1台のスマートフォンを共有し、Claudeが双方に向けて音声で翻訳するライブ翻訳機能がベータ提供されました。同日、音声モードと音声入力の対応言語も全プランで(ベータ)拡大されています。",
+      "usage_example_ja": "海外の顧客や協力者と対面で話す場面で、簡易通訳として使えます。重要な合意事項は後で文字に起こして確認するとよいでしょう。",
+      "tags": [
+        "音声",
+        "翻訳",
+        "ベータ"
+      ]
+    },
     {
       "id": "2026-12-17-anthropic-news-claude-conjectures",
       "date": "2026-12-17",
