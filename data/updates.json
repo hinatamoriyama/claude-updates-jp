@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-19T09:05:00+09:00",
+  "last_checked": "2026-12-20T09:05:00+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,102 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-18-claude-code-v2-1-353",
+      "date": "2026-12-18",
+      "source": "claude-code",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "title_ja": "Claude Code v2.1.353リリース(MCPスキルGA・auto mode改善など)",
+      "summary_ja": "MCPサーバー由来のスキルが一般提供になり、auto modeは設定内の拒否ルール(`permissions.deny`、`autoMode.soft_deny`/`hard_deny`)をClaudeに示すよう変更されました。`claude -p --output-format json` に `earlier_results` が追加され、Webのクラウド環境セットアップスクリプトでは `with-network-secrets` が使えるようになりました。Claude Opus 4.1の引退警告(Bedrockで2027年1月8日)の追加や、90件のバグ修正も含まれます。",
+      "usage_example_ja": "auto modeでよく拒否ルールに引っかかっていた日次自動化では、Claudeがルールを事前に把握するため無駄なやり直しが減ると期待できます。スケジュール実行の通知も「開始したが失敗した」場合に届くよう改善されており、週数時間の運用でも失敗に気づきやすくなります。",
+      "tags": [
+        "Claude Code",
+        "auto mode",
+        "MCP"
+      ]
+    },
+    {
+      "id": "2026-12-18-anthropic-news-expanding-safeguards-ai-research",
+      "date": "2026-12-18",
+      "source": "anthropic-news",
+      "source_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "title_ja": "AI研究に関するセーフガードの拡大を発表",
+      "summary_ja": "Anthropicは次のOpusモデルから、LLMの事前学習(学習データ、トークナイザー、モデル構造、オプティマイザ、スケーリング)への支援をブロックすると発表しました。ブロックはユーザーに表示され、Anthropicのアプリでは以前のClaudeモデルへ自動で切り替わり、API開発者はオプトインで同様の切り替えが可能です。金融モデルや推薦システムなどLLM以外の機械学習・コーディングは対象外とされています。",
+      "usage_example_ja": "一般的なWebアプリ開発や業務自動化には影響しない見込みですが、LLMの学習自体を扱う個人研究をしている場合は、回答がブロックされ旧モデルにフォールバックする可能性を把握しておくとよいでしょう。",
+      "tags": [
+        "Anthropic",
+        "安全性",
+        "ポリシー"
+      ]
+    },
+    {
+      "id": "2026-12-18-platform-plugin-version-content-scan",
+      "date": "2026-12-18",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "組織プラグインの更新がコンテンツスキャン完了を待つように",
+      "summary_ja": "組織所有プラグインのGit同期による更新が、コンテンツスキャンの完了まで待機できるようになり、その間メンバーは既存バージョンを使い続けます。変更は組織ごとに段階的に展開されます。Plugins APIで最新バージョンを配信中バージョンとみなしているコードは更新が必要です。",
+      "usage_example_ja": "Plugins APIで自社プラグインの配布状況を確認するスクリプトを持っている場合、「最新バージョン」と「配信中バージョン」を区別して扱うよう見直しておくと安全です。",
+      "tags": [
+        "API",
+        "プラグイン",
+        "要対応"
+      ]
+    },
+    {
+      "id": "2026-12-18-claude-apps-mcp-skills-ga",
+      "date": "2026-12-18",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog",
+      "title_ja": "MCPサーバー由来のスキルが一般提供に",
+      "summary_ja": "MCPサーバーがツールと一緒に提供するスキルが一般提供となり、Pro・Max・Ultraプランでは既定で有効になりました。",
+      "usage_example_ja": "自作MCPサーバーに使い方のコツをスキルとして同梱しておけば、接続するだけでClaudeがそのツールを適切に使えるようになり、毎回プロンプトで説明する手間を省けます。",
+      "tags": [
+        "Claudeアプリ",
+        "MCP",
+        "スキル"
+      ]
+    },
+    {
+      "id": "2026-12-18-claude-apps-transfer-files-connectors",
+      "date": "2026-12-18",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog",
+      "title_ja": "コネクタ経由でのファイル転送が一般提供に",
+      "summary_ja": "Claudeが対応する接続済みアプリへファイルを送ったり、それらのアプリからファイルを保存したりできるようになりました(一般提供)。",
+      "usage_example_ja": "Claudeで作成したレポートや資料をそのまま接続済みのストレージアプリへ保存でき、手動でダウンロード・アップロードする手間が減ります。",
+      "tags": [
+        "Claudeアプリ",
+        "コネクタ"
+      ]
+    },
+    {
+      "id": "2026-12-18-claude-apps-browser-secure-form-2fa",
+      "date": "2026-12-18",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog",
+      "title_ja": "ブラウザタスクでPIN用の安全なフォームと認証コード入力に対応",
+      "summary_ja": "ブラウザタスク中にPINやAPIキーをチャットではなく安全なフォームで入力できるようになりました(Enterprise)。また、Teamプランではユーザーの承認後にClaudeが2段階認証コードを見つけて入力できるようになりました。",
+      "usage_example_ja": "ブラウザ操作でAPIキーの登録が必要な作業を任せる際、キーを会話履歴に残さずに済むため、秘密情報の取り扱いがより安全になります。",
+      "tags": [
+        "Claudeアプリ",
+        "ブラウザ",
+        "セキュリティ"
+      ]
+    },
+    {
+      "id": "2026-12-18-claude-apps-personal-finance-privacy-mode",
+      "date": "2026-12-18",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog",
+      "title_ja": "Personal Financeにプライバシーモード(ベータ)",
+      "summary_ja": "Personal Financeを、周囲の人に残高を見せずに開けるプライバシーモードが追加されました(ベータ、個人向け)。",
+      "usage_example_ja": "カフェなど人目のある場所で家計や事業収支を確認する際に、金額を表示せずに画面を開けます。",
+      "tags": [
+        "Claudeアプリ",
+        "ベータ"
+      ]
+    },
     {
       "id": "2026-12-18-platform-mcp-tool-images-beta",
       "date": "2026-12-18",
