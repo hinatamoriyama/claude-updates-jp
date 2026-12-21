@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-20T09:05:00+09:00",
+  "last_checked": "2026-12-21T09:05:00+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,20 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-19-claude-apps-also-shipped-dec-14-18",
+      "date": "2026-12-19",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/also-shipped-december-14-2026",
+      "title_ja": "12月14〜18日の小規模アップデートまとめ(LLMゲートウェイの社内SSO等)",
+      "summary_ja": "自社LLMゲートウェイ経由でClaude Codeを使う組織が、`apiKeyHelper`スクリプトなしでIdPによる会社サインインを利用できるようになりました。Claude Codeのフルスクリーンモードでキーボードによるテキスト選択・リンクを開く操作が可能になり、セッションをClaude Desktopへコピーする`/desktop`コマンド、複数リポジトリをタブ表示する`/diff`、VS Codeでの圧縮済み・長大セッションの過去メッセージ表示が追加されました。Team・Enterpriseプランではオーナーが個人用クラウド環境を無効化でき、Slackでは`!effort`でスレッドごとの努力レベルを設定できます。",
+      "usage_example_ja": "一人AI会社の運用なら、ターミナルで進めていたClaude Codeのセッションを`/desktop`でDesktopアプリに移し、GUIで差分を確認しながら続けるといった使い分けがしやすくなります。複数リポジトリをまたぐ作業では`/diff`のタブ表示で変更をリポジトリ単位にレビューできます。",
+      "tags": [
+        "Claude Code",
+        "管理者",
+        "まとめ"
+      ]
+    },
     {
       "id": "2026-12-18-claude-code-v2-1-353",
       "date": "2026-12-18",
