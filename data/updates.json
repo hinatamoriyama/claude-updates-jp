@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-21T09:05:00+09:00",
+  "last_checked": "2026-12-22T09:05:00+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,130 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-21-anthropic-news-claude-opus-5-6-sonnet-5-6",
+      "date": "2026-12-21",
+      "source": "anthropic-news",
+      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "title_ja": "Claude Opus 5.6とClaude Sonnet 5.6を発表",
+      "summary_ja": "AnthropicがClaude Opus 5.6とClaude Sonnet 5.6を公開しました。Opus 5.6は長時間・高難度の作業向け、Sonnet 5.6は大量の日常業務向けと位置付けられています。API料金は100万トークンあたりOpus 5.6が入力4ドル・出力20ドル、Sonnet 5.6が入力2ドル・出力10ドルで、いずれも5.5と同額です。両モデルとも有料プランのClaudeアプリとClaude Codeで使え(Enterpriseはオーナーが有効化するまでオフ)、Sonnet 5.6は無料プランの新しい既定モデルになりました。",
+      "usage_example_ja": "一人AI会社の運用なら、日次の定型作業や小さなバグ修正はSonnet 5.6、設計の見直しや大きめのリファクタリングはOpus 5.6と使い分けるのが試しやすい構成です。トークン単価は5.5と同じなので、同じタスクで品質と消費トークンを比べてから切り替えると安心です。",
+      "tags": [
+        "新モデル",
+        "Opus 5.6",
+        "Sonnet 5.6"
+      ]
+    },
+    {
+      "id": "2026-12-21-claude-apps-holiday-double-usage",
+      "date": "2026-12-21",
+      "source": "claude-apps",
+      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "title_ja": "年末年始の利用上限が最大2倍に(1月3日まで)",
+      "summary_ja": "対象となるPro・Max・Ultra・Teamおよびシート制Enterpriseプランで、12月21日から1月3日午後4時(米国太平洋時間)まで利用上限が最大2倍になります。12月21日午前10時(同)より前に作成されたアカウント・組織には自動で適用されます。また、その時点で対象プランを利用していたユーザーの多くには、利用上限を1回リセットできる権利も無料で付与されます。",
+      "usage_example_ja": "週5〜10時間で個人開発をしている場合、普段は上限が気になって後回しにしていた大きめのリファクタリングやテスト整備を、この期間にまとめて進めるのに向いています。終了は日本時間では1月4日午前9時です。",
+      "tags": [
+        "利用上限",
+        "キャンペーン"
+      ]
+    },
+    {
+      "id": "2026-12-21-claude-apps-3d-builds-beta",
+      "date": "2026-12-21",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/design-3d-parts-in-claude",
+      "title_ja": "Claude 3D Buildsがベータ公開(3Dモデルの設計・試験・製作)",
+      "summary_ja": "作りたい物を説明すると、Claudeが3Dモデルを作成する「Claude 3D Builds」がベータ版で公開されました。文章のほか写真・スケッチ・CADファイルからも始められ、シミュレーションや、部品が曲がる・壊れる箇所を大まかに見積もる応力テストも行えます。3Dプリント用のSTL・3MF、CAD用のSTEP形式で書き出せます。Pro・Max・UltraプランのWeb、デスクトップ、iOS、Androidで利用できます。",
+      "usage_example_ja": "机まわりのケーブルホルダーや機器スタンドのような小物を、スケッチ写真から設計して3Dプリントするといった使い方ができます。応力テストは概算とされているため、荷重や安全に関わる部品は実物での確認が必要です。",
+      "tags": [
+        "3D",
+        "アーティファクト",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-21-claude-apps-duet-model-choice",
+      "date": "2026-12-21",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans",
+      "title_ja": "Claude Duetでモデルと努力レベルを選択可能に",
+      "summary_ja": "Claude Duetで使うモデルと努力レベルを、設定画面から選べるようになりました。選択内容は自分が開始したチャットやタスクに適用されます。Pro・Max・Ultraプランと、組織が許可しているTeamプランで利用でき、選べるモデルはプランと組織の設定によって異なります。",
+      "usage_example_ja": "情報収集や下書きのような軽い作業が中心なら軽めのモデルや低い努力レベルに、調査や分析を任せるなら高めに設定するなど、利用枠と品質のバランスを調整できます。",
+      "tags": [
+        "Claude Duet",
+        "モデル選択"
+      ]
+    },
+    {
+      "id": "2026-12-21-platform-opus-sonnet-5-6-breaking-changes",
+      "date": "2026-12-21",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "5.6系モデルへの移行で注意すべき互換性の変更",
+      "summary_ja": "Claude Opus 5.6・Sonnet 5.6では、5.5向けのコードが動かなくなる場合があります。例として、会話のシステムプロンプト・ツール・過去メッセージを途中で編集するコードが挙げられています。Sonnet 5.6では思考を無効にできず、既定の努力レベルは`medium`になりました。両モデルとも思考の要約は逐次配信されず、思考の終了後にまとめて届きます。Opus 5.6は、ゼロデータ保持(ZDR)の利用資格がある組織を除き、30日間のデータ保持が必要です。",
+      "usage_example_ja": "APIを組み込んだ個人開発アプリでは、モデルIDを差し替える前に公式の移行チェックリストを確認し、`thinking`の設定と努力レベルの明示指定を見直しておくとよいでしょう。思考の要約を進捗表示に使っている場合は、別の表示手段も必要です。",
+      "tags": [
+        "API",
+        "移行",
+        "破壊的変更"
+      ]
+    },
+    {
+      "id": "2026-12-21-platform-structured-outputs-v2",
+      "date": "2026-12-21",
+      "source": "platform",
+      "source_url": "https://claude.com/changelog/structured-outputs-v2",
+      "title_ja": "構造化出力がv2に変更、スキーマ一致は保証されず",
+      "summary_ja": "Claude Opus 5.6・Sonnet 5.6では構造化出力がv2となり、応答がスキーマに一致することをAPIが保証しなくなりました。JSON出力と厳密なツール使用(strict tool use)の両方が対象です。一致する出力を生成できなかった場合は、新しい停止理由`schema_enforcement_failed`で終了します。Amazon Bedrockでは現時点で400エラーが返ります。",
+      "usage_example_ja": "JSON出力を前提にした自動化スクリプトでは、`stop_reason`を確認して再試行や旧モデルへの切り替えを行う処理を、モデル変更の前に追加しておくと安全です。",
+      "tags": [
+        "API",
+        "構造化出力",
+        "破壊的変更"
+      ]
+    },
+    {
+      "id": "2026-12-21-platform-thinking-titles-beta",
+      "date": "2026-12-21",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/thinking/titles",
+      "title_ja": "思考中の作業内容を短く示す「thinking titles」がベータ公開",
+      "summary_ja": "Claudeが思考中に何に取り組んでいるかを、短いステータス行として配信する「thinking titles」がベータ版で公開されました。Claude 4以降のモデルが対象で、ストリーミングのリクエストで`thinking.display`を`\"titles\"`に設定し、ベータヘッダー`thinking-display-titles-2026-12-01`を付けて使います。思考の要約の代わりに配信され、料金は思考トークン全体に対してかかります。",
+      "usage_example_ja": "自作のチャットアプリで、長い思考の間に「何をしているか」を1行表示すれば、待ち時間の不安を減らせます。タイトルが1つも届かない場合もあるため、独自のローディング表示と併用するのがおすすめです。",
+      "tags": [
+        "API",
+        "思考",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-21-anthropic-news-constitution-v2",
+      "date": "2026-12-21",
+      "source": "anthropic-news",
+      "source_url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "title_ja": "Claudeの憲法(constitution)を第2版に改訂",
+      "summary_ja": "Anthropicは、Claudeに目指す性格や振る舞いを記した「憲法」の第2版を公開しました。初版より大幅に短くなり、多数のAIエージェントと協働する際の振る舞いを扱う節が新設されています。構成は4つの価値の優先順位から、Claudeの「役割」と「人格」を中心とする形に変わりましたが、安全性は引き続き最優先とされています。Anthropicは、日常的な振る舞いが大きく変わるものではないと説明しています。",
+      "usage_example_ja": "文書はCC0 1.0で公開されているため、自分のAIエージェントの行動指針や運用ルールを作る際の参考資料として自由に利用できます。複数エージェントを動かしている場合は、協働に関する節が特に参考になりそうです。",
+      "tags": [
+        "Anthropic",
+        "憲法",
+        "安全性"
+      ]
+    },
+    {
+      "id": "2026-12-21-anthropic-news-piloting-a-speed-limit",
+      "date": "2026-12-21",
+      "source": "anthropic-news",
+      "source_url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "title_ja": "AIの自己改善に「速度制限」を設ける試験の結果を公表",
+      "summary_ja": "Anthropicは、新しいフロンティアモデルを14日間、能力向上の研究に使わない待機期間の試験結果を公表しました。安全性研究などへの利用は認められていました。待機期間中に能力研究へ使われた割合は計算量ベースで推定0.3%で、前のモデルの最初の14日間の約12%から約98%減ったとしています。同社は、1つのモデルを対象に自社のルールで行った小規模な試験だと説明し、社内ポリシーの一部を伏せた版も公開しています。",
+      "usage_example_ja": "日々の開発に直接の影響はありませんが、AI開発の速度と安全性をめぐる議論を追ううえで、実際の運用と課題が分かる一次資料として読めます。",
+      "tags": [
+        "Anthropic",
+        "安全性",
+        "研究"
+      ]
+    },
     {
       "id": "2026-12-19-claude-apps-also-shipped-dec-14-18",
       "date": "2026-12-19",
