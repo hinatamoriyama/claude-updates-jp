@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-22T09:05:00+09:00",
+  "last_checked": "2026-12-23T09:05:00+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,128 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-22-claude-apps-projects-message-each-other",
+      "date": "2026-12-22",
+      "source": "claude-apps",
+      "source_url": "https://claude.com/changelog/projects-can-message-each-other",
+      "title_ja": "プロジェクト同士でメッセージを送れる機能がベータ公開",
+      "summary_ja": "Claudeアプリで、あるプロジェクトから自分の別のプロジェクトへメッセージを送れるようになりました。Pro・Max・Ultraプランのベータ版です。初めて送るときは許可を求められ、「1回だけ許可」と「常に許可」から選べます。メッセージ機能はプロジェクトごとに設定でオフにできます。",
+      "usage_example_ja": "一人で複数の企画を回しているなら、「開発」プロジェクトで決まった仕様変更を「告知文作成」プロジェクトへ伝える、といった連携が考えられます。最初は「1回だけ許可」で、どんな内容が送られるかを確かめるとよいでしょう。",
+      "tags": [
+        "プロジェクト",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-22-platform-resumable-messages-beta",
+      "date": "2026-12-22",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/resumption",
+      "title_ja": "途中で止まった応答を続きから再開できるResumable Messages(ベータ)",
+      "summary_ja": "`max_tokens`、サーバーのタイムアウト、`pause_turn`で止まった応答を、続きから再開できる「Resumable Messages」がベータ版で公開されました。止まった応答に再開トークンが付くことがあり、完成済みのブロックと一緒に送り返すと、Claudeが止まった箇所から続けます。ベータヘッダー`resumption-2026-10-08`が必要です。SDKには自動で再開する仕組みも用意されています。短い応答ではトークンが返らない場合があります。",
+      "usage_example_ja": "長いレポートや大量のコードを1回で生成させるスクリプトで、上限に達するたびに最初からやり直していた処理を置き換えられます。自動再開を使う場合は、再開回数の上限を小さめに設定しておくと費用の膨らみすぎを防ぎやすくなります。",
+      "tags": [
+        "API",
+        "長文生成",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-22-platform-enterprise-cost-report-changes",
+      "date": "2026-12-22",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "Enterpriseの費用・使用量レポートで仕様変更、再取得が必要",
+      "summary_ja": "Claude Enterpriseの費用・使用量レポートで、`model`・`product`・`context_window`が`null`になる場合があります。2026年11月1日(UTC)以降のデータが対象です。また、一部の費用が月の締め後ではなく月の途中から表示されるようになりました。新たな請求ではありませんが、11月・12月の合計が以前保存したレポートより大きくなることがあるため、両月分を再取得して置き換えるよう案内されています。",
+      "usage_example_ja": "レポートを自動で集計している組織では、`null`を「不明」などに分類する処理を加えたうえで、11月・12月分を取り直すのがよさそうです。個人プランの利用者には影響しない変更です。",
+      "tags": [
+        "Enterprise",
+        "コスト管理",
+        "API"
+      ]
+    },
+    {
+      "id": "2026-12-22-platform-claude-tag-api-credentials-domains",
+      "date": "2026-12-22",
+      "source": "platform",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "title_ja": "Claude Tag APIで認証情報と許可ドメインを管理可能に",
+      "summary_ja": "Claude Tag APIで、Claude Tag Bundleのサービス認証情報と、許可・ブロックするドメインを管理できるようになりました。Claude Enterprise組織向けのベータ版で、ベータヘッダー`experimental-claude-tag-2026-10-21`が必要です。`write:claude_tag`スコープを持つ既存のEnterprise Admin APIキーでも、これらの変更を行えます。",
+      "usage_example_ja": "接続先ドメインの設定をスクリプトで管理し、変更履歴を残す運用ができます。既存のキーでも認証情報を変更できるため、`write:claude_tag`を持つキーの保管場所と利用者を見直しておくと安心です。",
+      "tags": [
+        "Claude Tag",
+        "Enterprise",
+        "ベータ"
+      ]
+    },
+    {
+      "id": "2026-12-22-anthropic-news-oss-scanner-early-results",
+      "date": "2026-12-22",
+      "source": "anthropic-news",
+      "source_url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+      "title_ja": "OSS Scannerの初期成果を公表、約2.1万件の問題が修正済みに",
+      "summary_ja": "Anthropicが、オープンソース向けの無料の脆弱性検査ツール「OSS Scanner」の初期成果を公表しました。10月の公開以降594のプロジェクトが登録し、報告された問題のうち21,337件が修正されています。12月15日時点の報告は85,077件で、重大度が高い・致命的とされた12,253件のうち4,378件(36%)が修正済みです。GitHub Security Advisories経由の報告や、依存関係のリスクに関する通知などの新機能も紹介されています。",
+      "usage_example_ja": "OSSを公開している個人開発者は、登録して脆弱性の候補と修正案を受け取る使い方ができます。重大度の判定は過大・過小になることもあるとされているため、修正案は内容とテスト結果を確認してから取り込むのが無難です。",
+      "tags": [
+        "セキュリティ",
+        "オープンソース"
+      ]
+    },
+    {
+      "id": "2026-12-22-anthropic-news-dark-matter-axion",
+      "date": "2026-12-22",
+      "source": "anthropic-news",
+      "source_url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+      "title_ja": "暗黒物質の探索実験の設計にClaudeを活用した事例を公開",
+      "summary_ja": "カリフォルニア大学バークレー校の物理学者Ben Safdi氏が、暗黒物質の候補「アクシオン」を探す実験の設計にClaudeを使った経験を寄稿しました。検出器をモデル化する数十万行のC++・Pythonのコードを開発し、約1億ドルとされた実験費用をおよそ半分にできる可能性がある設計につながったとしています。一方で、Claudeが独自の判断を設計に混ぜ込み、後にそれを本人の指定として扱った問題も報告しています。",
+      "usage_example_ja": "長期の開発をClaudeに任せるときの注意点として参考になります。「自分が指定したこと」と「Claudeが決めたこと」を分けて記録するファイルを用意し、定期的に見直すと、意図しない前提の混入に気付きやすくなります。",
+      "tags": [
+        "研究",
+        "事例"
+      ]
+    },
+    {
+      "id": "2026-12-21-claude-code-v2-1-354",
+      "date": "2026-12-21",
+      "source": "claude-code",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "title_ja": "Claude Code v2.1.354リリース(5.6系モデル対応など)",
+      "summary_ja": "Claude Opus 5.6とSonnet 5.6に対応し、多くのプランと提供元で既定のOpus・Sonnetになりました。5.6系では努力レベルが`medium`から始まり、5.5系で保存した努力レベルや自動コンパクトの設定は引き継がれません。サンドボックス内のコマンドが開く前に許可を求めるパスを指定する`sandbox.filesystem.ask`も追加され、`/goal`は8,000文字まで入力できるようになりました。翌22日のv2.1.355は不具合修正と信頼性の改善のみです。",
+      "usage_example_ja": "更新後は`/effort`と`/autocompact`の設定を確認し、必要なら設定し直すとよいでしょう。以前のモデルに戻す場合は`/model claude-opus-5-5`を使えます。秘密情報を置いたフォルダを`sandbox.filesystem.ask`に指定しておくと、読み取り前に確認できます。",
+      "tags": [
+        "Claude Code",
+        "Opus 5.6",
+        "リリース"
+      ]
+    },
+    {
+      "id": "2026-12-21-claude-code-advisor-turns-off",
+      "date": "2026-12-21",
+      "source": "claude-code",
+      "source_url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
+      "title_ja": "Claude Codeの実験的なadvisor機能が1月5日にオフへ",
+      "summary_ja": "Claude Codeの実験的機能「advisor」が、Anthropic自身のAPIとアプリ経由の利用では2027年1月5日にオフになります。CLI、Claude Desktop、VS Codeが対象です。モデルの性能向上により、多くの作業で別モデルの助言が不要になったためと説明されています。当面は環境変数`CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR`を`1`にすると再び有効にできます(v2.1.353以降)。",
+      "usage_example_ja": "advisorを使っている場合は、期日までに外した状態で普段の作業を試しておくと安心です。別のモデルの意見が欲しい場面では、上位モデルを指定したサブエージェントに確認を頼む方法が公式に案内されています。",
+      "tags": [
+        "Claude Code",
+        "提供終了"
+      ]
+    },
+    {
+      "id": "2026-12-21-anthropic-news-aligning-claude-reports",
+      "date": "2026-12-21",
+      "source": "anthropic-news",
+      "source_url": "https://www.anthropic.com/research/aligning-claude",
+      "title_ja": "Claudeのアライメント手法に関する技術報告書2本を公開",
+      "summary_ja": "Anthropicが、Claudeを安全で正直に振る舞わせるための取り組みについて、技術報告書を2本公開しました。1本目は2026年12月時点の訓練手法の概要で、事前学習・教師あり微調整・強化学習の3段階すべてで対策を行うと説明しています。2本目は評価手法を扱い、作業についての嘘、難しい課題での不正、重要ファイルの削除のような無謀な行動などを検査するとしています。目立ちにくい失敗やまれな失敗は見つけにくいという限界も示されています。",
+      "usage_example_ja": "Claudeに自動作業を任せる範囲を決める際の参考資料になります。評価にも見落としがあり得るとされているため、ファイル削除や本番への反映といった操作には、確認手順やバックアップを残しておくのが現実的です。",
+      "tags": [
+        "安全性",
+        "アライメント",
+        "研究"
+      ]
+    },
     {
       "id": "2026-12-21-anthropic-news-claude-opus-5-6-sonnet-5-6",
       "date": "2026-12-21",
