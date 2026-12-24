@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-23T09:05:00+09:00",
+  "last_checked": "2026-12-24T09:03:28+09:00",
   "sources": [
     {
       "key": "platform",
@@ -27,6 +27,33 @@
     }
   ],
   "items": [
+    {
+      "id": "2026-12-23-anthropic-news-golden-library-math",
+      "date": "2026-12-23",
+      "source": "anthropic-news",
+      "source_url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+      "title_ja": "数学を形式化する「golden library」と構築ツールを公開",
+      "summary_ja": "数学者David Jordan氏がAnthropicのエンジニアと協力し、量子トポロジーの主要な成果を証明用言語Leanで記述したライブラリと、その構築・検査・監査に使うツールを公開しました。目玉となる定理385件の証明と、未解決の予想36件の記述などを収録しています。作業にはClaude Opus 5.5、Opus 5.6、Fable 5.2が使われました。自己監査で確認された重大な誤りはゼロですが、疑わしい点がなくなるまで修正を繰り返す手法のため、割り引いて受け止めるよう記事自身が注記しています。",
+      "usage_example_ja": "数学が専門でなくても、「AIの成果物は、前提となる定義が誤っていれば全体が崩れる」という教訓は開発に応用できます。たとえばClaude Codeに実装を任せる前に仕様や用語の定義を人が確認し、作成とレビューを別のエージェントに分ける、といった進め方が考えられます。",
+      "tags": [
+        "研究",
+        "数学",
+        "Lean"
+      ]
+    },
+    {
+      "id": "2026-12-23-claude-code-v2-1-357",
+      "date": "2026-12-23",
+      "source": "claude-code",
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "title_ja": "Claude Code v2.1.355〜357リリース(バグ修正のみ)",
+      "summary_ja": "12月22日にv2.1.355とv2.1.356、12月23日にv2.1.357がリリースされました。変更履歴にはいずれも「バグ修正と信頼性の改善」とのみ記載されており、個別の内容は公開されていません。",
+      "usage_example_ja": "新機能の記載はないため、使い方を変える必要はなさそうです。`claude --version`で現在のバージョンを確認し、v2.1.354で止まっている場合は更新しておくとよいでしょう。",
+      "tags": [
+        "Claude Code",
+        "バグ修正"
+      ]
+    },
     {
       "id": "2026-12-22-claude-apps-projects-message-each-other",
       "date": "2026-12-22",
@@ -106,6 +133,20 @@
       "tags": [
         "研究",
         "事例"
+      ]
+    },
+    {
+      "id": "2026-12-21-anthropic-news-ai-changing-ai-research",
+      "date": "2026-12-21",
+      "source": "anthropic-news",
+      "source_url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "title_ja": "AIがAI研究をどう変えているか、社内データを公表",
+      "summary_ja": "Anthropicが、自社のAI研究でのAI活用状況を公表しました。研究者1人あたりのAIエージェント利用額(API価格換算の中央値)は、1月から約100倍に増えています。10月時点で、分析・構築の作業の約75%は人間が大まかに指示し、AIが大半を実行する形でしたが、「何に取り組むか」などを決める作業では14%でした。完全に自律化された研究領域はないとしています。",
+      "usage_example_ja": "一人で運営する場合の役割分担の参考になります。分析や実装のように目標がはっきりした作業はClaudeに任せ、「次に何を作るか」の判断には自分の限られた時間を充てる、という配分が考えられます。",
+      "tags": [
+        "研究",
+        "エージェント",
+        "AI活用"
       ]
     },
     {
